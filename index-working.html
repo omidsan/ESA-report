@@ -274,6 +274,46 @@
   .panel-grid { display: grid; grid-template-columns: 100px 1fr; gap: 8px; font-size: 0.8rem; margin-bottom: 16px; }
   .panel-grid-label { color: #6b7280; font-weight: 600; }
   .panel-grid-value { color: #1f2937; font-weight: 500; }
+
+  /* Inquiry Documents */
+  .inquiry-documents {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+  }
+  .inquiry-documents-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 10px;
+  }
+  .inquiry-document {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.78rem;
+  }
+  .inquiry-document-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .inquiry-document-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .inquiry-document-actions a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .inquiry-document-actions a:hover {
+    text-decoration: underline;
+  }
+
   /* Stepper */
   /* استایل پایه استپر */
   .stepper-container { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 24px; position: relative; }
@@ -1669,7 +1709,73 @@ const App = (function () {
       <div class="panel-grid-label">Invoice</div><div class="panel-grid-value">${formatDate(row['sent invoice']) || '—'}</div>
       <div class="panel-grid-label">Payment</div><div class="panel-grid-value">${formatPayment(row['Payment Received']) || '0%'}</div>
     </div>`;
-    
+
+    // === Inquiry Documents ===
+    const escapeHtml = value =>
+      String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+
+    const inquiryId = String(row['Inquiry ID'] || '').trim();
+    const customerName = String(row.Customer || '').trim();
+
+    const inquiryDocumentEntry =
+      window.inquiryLinksData?.customers?.[customerName]
+        ?.inquiries?.[inquiryId];
+
+    const inquiryFiles = Array.isArray(inquiryDocumentEntry?.files)
+      ? inquiryDocumentEntry.files.filter(f => f && f.url)
+      : [];
+
+    html += `
+      <div class="inquiry-documents">
+        <div class="inquiry-documents-title">
+          Inquiry Documents
+        </div>
+        ${
+          inquiryFiles.length
+            ? inquiryFiles.map(file => {
+                const fileName = escapeHtml(file.name || 'Document');
+                const openUrl = escapeHtml(file.url);
+                const downloadUrl = escapeHtml(
+                  String(file.url).replace('dl=0', 'dl=1')
+                );
+
+                return `
+                  <div class="inquiry-document">
+                    <div class="inquiry-document-name">
+                      ${fileName}
+                    </div>
+                    <div class="inquiry-document-actions">
+                      <a href="${openUrl}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Open
+                      </a>
+                      <a href="${downloadUrl}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Download
+                      </a>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            : `<div style="color:#9ca3af;font-size:0.78rem;">
+                ${
+                  window.inquiryLinksData
+                    ? 'No documents registered for this Inquiry.'
+                    : 'Document list is unavailable.'
+                }
+              </div>`
+        }
+      </div>
+    `;
+
     if (otherRows.length > 0) {
       html += `<div style="font-weight:700; font-size:0.8rem; color:#6b7280; text-transform:uppercase; margin-top:20px; border-top:1px solid #e5e7eb; padding-top:12px;">Other Inquiries from this Customer</div>`;
       
@@ -2778,6 +2884,25 @@ async function initApp() {
     btn.textContent = 'Checking...';
     try {
       window.allRows = await tryDecrypt(input.value);
+
+      window.inquiryLinksData = null;
+
+      try {
+        const linksResp = await fetch(
+          './InquiryLinks.json?v=' + Date.now()
+        );
+
+        if (!linksResp.ok) {
+          throw new Error('InquiryLinks.json not found');
+        }
+
+        window.inquiryLinksData = await linksResp.json();
+
+        console.log('Inquiry links loaded successfully.');
+      } catch (e) {
+        console.warn('Inquiry documents unavailable:', e);
+      }
+
       overlay.remove();
       
       // برنامه مستقیماً اجرا می‌شود
