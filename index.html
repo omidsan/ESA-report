@@ -300,6 +300,31 @@
   .panel-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-top: 8px; }
   .panel-table th, .panel-table td { padding: 6px; border-bottom: 1px solid #e5e7eb; text-align: left; }
   .panel-table th { background: #f9fafb; color: #6b7280; font-size: 0.65rem; text-transform: uppercase; }
+  /* Tehran Clock */
+  .tehran-clock {
+    text-align: right;
+    line-height: 1.35;
+    white-space: nowrap;
+    padding: 2px 4px 4px;
+  }
+
+  .tehran-clock-time {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1f2937;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tehran-clock-gregorian {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  .tehran-clock-jalali {
+    font-size: 0.68rem;
+    color: #6b7280;
+  }
 </style>
 </head>
 <body>
@@ -335,9 +360,19 @@
     <div class="page-subtitle" id="page-subtitle">Loading data…</div>
     <div id="print-filters-summary" style="display:none; margin-top:6px; padding-top:6px; border-top:1px dashed #d1d5db; font-size:0.75rem; color:#d7dce4; line-height:1.5;"></div>
   </div>
-  <div id="header-actions" style="display:flex; gap:6px; align-items:center;">
-    <button class="btn btn-secondary" id="analytics-btn" style="background:#dfe2e4; color:#92400e; border:1px solid #dbd1d1;">📊 Analytics</button>
-    <button class="btn btn-secondary" id="help-btn" style="background:#e0f2fe; color:#0f5a83; border:1px solid #c1d9e4;">📖 Help</button>
+  <div id="header-actions" style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+
+    <div class="tehran-clock">
+      <div class="tehran-clock-time" id="tehran-clock-time">--:--:--</div>
+      <div class="tehran-clock-gregorian" id="tehran-clock-gregorian">Loading...</div>
+      <div class="tehran-clock-jalali" id="tehran-clock-jalali">در حال بارگذاری...</div>
+    </div>
+
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button class="btn btn-secondary" id="analytics-btn" style="background:#dfe2e4; color:#92400e; border:1px solid #dbd1d1;">📊 Analytics</button>
+      <button class="btn btn-secondary" id="help-btn" style="background:#e0f2fe; color:#0f5a83; border:1px solid #c1d9e4;">📖 Help</button>
+    </div>
+
   </div>
 </div>
 
@@ -367,7 +402,7 @@
     <span class="quick-title">Quick Filters</span>
     <button class="quick-btn" data-preset="openOrders" title="Ordered & not fully paid">Open Orders</button>
     <button class="quick-btn" data-preset="completedOrders" title="100% payment received">Completed Orders</button>
-    <button class="quick-btn" data-preset="overdueOrders" title="Ordered > 180 days ago & not fully shipped">Delayed Orders</button>
+    <button class="quick-btn" data-preset="overdueOrders" title="Ordered > 180 days ago & not fully shipped">Overdue Shipments</button>
     <button class="quick-btn" data-preset="awaitingShipment" title="Ordered & shipment not Complete">Awaiting Shipment</button>
     <button class="quick-btn" data-preset="awaitingInvoice" title="Shipped (Complete/Partial) & invoice not sent">Awaiting Invoice</button>
     <button class="quick-btn" data-preset="awaitingPayment" title="Invoice sent & payment < 100%">Awaiting Payment</button>
@@ -498,7 +533,7 @@
             <summary style="font-size:0.7rem; font-weight:700; color:#6b7280; text-transform:uppercase; cursor:pointer; outline:none; margin-bottom:4px;">▼ Sales & Orders</summary>
             <div style="padding-left:4px; margin-top:4px;">
               <button class="report-btn active" data-report="allOrdered" style="width:100%; text-align:left; padding:6px 8px; border:none; background:#e0e7ff; color:#3730a3; border-radius:4px; margin-bottom:2px; font-size:0.75rem; font-weight:600; cursor:pointer;">All Ordered</button>
-              <button class="report-btn" data-report="delayedOrders" style="width:100%; text-align:left; padding:6px 8px; border:none; background:transparent; color:#4b5563; border-radius:4px; margin-bottom:2px; font-size:0.75rem; font-weight:600; cursor:pointer;">Delayed Orders</button>
+              <button class="report-btn" data-report="delayedOrders" style="width:100%; text-align:left; padding:6px 8px; border:none; background:transparent; color:#4b5563; border-radius:4px; margin-bottom:2px; font-size:0.75rem; font-weight:600; cursor:pointer;">Overdue Shipments</button>
               <button class="report-btn" data-report="completedOrders" style="width:100%; text-align:left; padding:6px 8px; border:none; background:transparent; color:#4b5563; border-radius:4px; margin-bottom:2px; font-size:0.75rem; font-weight:600; cursor:pointer;">Completed Orders</button>
               <button class="report-btn" data-report="openOrders" style="width:100%; text-align:left; padding:6px 8px; border:none; background:transparent; color:#4b5563; border-radius:4px; margin-bottom:2px; font-size:0.75rem; font-weight:600; cursor:pointer;">Open Orders</button>
               <button class="report-btn" data-report="awaitingShipment" style="width:100%; text-align:left; padding:6px 8px; border:none; background:transparent; color:#4b5563; border-radius:4px; margin-bottom:2px; font-size:0.75rem; font-weight:600; cursor:pointer;">Awaiting Shipment</button>
@@ -634,14 +669,14 @@
 const App = (function () {
   const COLUMNS = [
     { key: '__row__', label: '#' }, { key: 'Customer', label: 'Customer' },
-    { key: 'Product', label: 'Product' }, { key: 'Inquiry No', label: 'INQ' },
+    { key: 'Product', label: 'Product' }, { key: 'Inquiry No', label: 'Inquiry No' },
     { key: 'Brand', label: 'Brand' }, { key: 'Date Of Inquiry Customer', label: 'INQ Date' },
     { key: 'PI', label: 'PI' }, { key: 'Status', label: 'Status' },
-    { key: 'Date-Ordered', label: 'Status Date' }, { key: 'Price', label: 'Amount' },
+    { key: 'Date-Ordered', label: 'Status Date' }, { key: 'Price', label: 'PO Amount' },
     { key: 'Price Unit', label: 'Currency' }, { key: 'Terms of Delivery', label: 'Term' },
-    { key: 'The order was sent', label: 'Shipment Status' }, { key: 'date sent', label: 'Ship Date' },
-    { key: 'sent invoice', label: 'Invoice Sent' }, { key: 'Payment Received', label: 'Payment' },
-    { key: 'Date Payment Received', label: 'Payment Date' }
+    { key: 'The order was sent', label: 'Shipment Status' }, { key: 'date sent', label: 'Last Ship Date' },
+    { key: 'sent invoice', label: 'Last Invoice' }, { key: 'Payment Received', label: 'Paid %' },
+    { key: 'Date Payment Received', label: 'Last Pay Date' }
   ];
   
   const DEFAULT_HIDDEN = ['Brand', 'Terms of Delivery', 'Date Payment Received'];
@@ -791,61 +826,215 @@ const App = (function () {
     return { customer: dom.filters.customer().value, product: dom.filters.product().value, status: dom.filters.status().value, currency: dom.filters.currency().value, paymentType: dom.filters.paymentType().value, terms: dom.filters.terms().value, globalSearch: dom.filters.globalSearch().value.trim().toLowerCase() };
   }
 
+  // === Shared order classification helpers ===
+  function orderSentText(row) {
+    return String(row['The order was sent'] || '').trim().toLowerCase();
+  }
+
+  function isCanceledRow(row) {
+    return orderSentText(row).includes('canceled by esa');
+  }
+
+  function isNoItemsRow(row) {
+    return /\bno items?\b/.test(orderSentText(row));
+  }
+
+  function hasCompleteShipment(row) {
+    return /\bcomplete\b/.test(orderSentText(row));
+  }
+
+  function hasPartialShipment(row) {
+    return /\bpartial\b/.test(orderSentText(row));
+  }
+
+  function hasInvoice(row) {
+    return String(row['sent invoice'] ?? '').trim() !== '';
+  }
+
+  function paymentValue(row) {
+    return parseFloat(row['Payment Received']) || 0;
+  }
+
+  function isOpenOrderRow(row) {
+    return String(row.Status || '').trim().toLowerCase() === 'ordered'
+      && !isCompletedOrderRow(row)
+      && !isCanceledRow(row)
+      && !isNoItemsRow(row);
+  }
+
+  function parseOrderDate(value) {
+    if (value === null || value === undefined || String(value).trim() === '') {
+      return null;
+    }
+
+    const d = new Date(value);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function isAwaitingInvoiceRow(row) {
+    if (isCanceledRow(row) || isNoItemsRow(row)) return false;
+
+    const complete = hasCompleteShipment(row);
+    const partial = hasPartialShipment(row);
+
+    if (!complete && !partial) return false;
+
+    if (!hasInvoice(row)) return true;
+
+    // Complete + invoice موجود = خارج از Awaiting Invoice
+    if (complete) return false;
+
+    // Partial + invoice موجود: تاریخ ارسال کالا و فاکتور مقایسه می‌شوند
+    const shipDate = parseOrderDate(row['date sent']);
+    const invoiceDate = parseOrderDate(row['sent invoice']);
+
+    // تاریخ خالی یا نامعتبر: داخل Awaiting Invoice
+    if (!shipDate || !invoiceDate) return true;
+
+    return shipDate > invoiceDate;
+  }
+
+  function isAwaitingShipmentRow(row) {
+    return String(row.Status || '').trim().toLowerCase() === 'ordered'
+      && !hasCompleteShipment(row)
+      && !isCanceledRow(row)
+      && !isNoItemsRow(row);
+  }
+
+  function isAwaitingPaymentRow(row) {
+    return isOpenOrderRow(row)
+      && paymentValue(row) < 1
+      && hasInvoice(row)
+      && !isAwaitingInvoiceRow(row);
+  }
+
+  function isCompletedOrderRow(row) {
+    return String(row.Status || '').trim().toLowerCase() === 'ordered'
+      && hasCompleteShipment(row)
+      && hasInvoice(row)
+      && paymentValue(row) >= 1
+      && !isCanceledRow(row)
+      && !isNoItemsRow(row);
+  }
+
   function rowMatches(r, f) {
-    if (f.customer && r.Customer !== f.customer) return false;
-    if (f.product && r.Product !== f.product) return false;
-    if (f.status === 'In Progress') {
-      if (String(r['Actions Final sent Offer'] ?? '').trim() !== '') return false;
-      if (String(r.Status ?? '').trim() !== '') return false;
-    } else if (f.status && (r.Status || 'Pending') !== f.status) return false;
-    if (f.terms && r['Terms of Delivery'] !== f.terms) return false;
-    if (f.currency && getCleanCurrency(r['Price Unit']) !== f.currency) return false;
-    if (f.paymentType === 'domestic' && isForeignCurrency(r['Price Unit'])) return false;
-    if (f.paymentType === 'foreign' && !isForeignCurrency(r['Price Unit'])) return false;
+      if (f.customer && r.Customer !== f.customer) return false;
+      if (f.product && r.Product !== f.product) return false;
 
-    if (state.orderFrom || state.orderTo) {
-      const raw = r['Date-Ordered']; if (!raw) return false;
-      const d = new Date(raw); if (isNaN(d.getTime())) return false;
-      const dDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-      if (state.orderFrom && dDay < new Date(state.orderFrom + 'T00:00:00')) return false;
-      if (state.orderTo && dDay > new Date(state.orderTo + 'T00:00:00')) return false;
-    }
+      if (f.status === 'In Progress') {
+        if (String(r['Actions Final sent Offer'] ?? '').trim() !== '') return false;
+        if (String(r.Status ?? '').trim() !== '') return false;
+      } else if (f.status && (r.Status || 'Pending') !== f.status) return false;
 
-    if (state.quickPreset) {
-      const status = String(r.Status || '').toLowerCase(); const payment = parseFloat(r['Payment Received']); const hasPayment = !isNaN(payment);
-      const orderSent = String(r['The order was sent'] || '').toLowerCase(); const isComplete = orderSent.includes('complete'); const isPartial = orderSent.includes('partial'); const hasInvoice = !!r['sent invoice'];
-      switch (state.quickPreset) {
-        case 'openOrders': if (status !== 'ordered' || (hasPayment && payment >= 1)) return false; break;
-        case 'completedOrders': if (!(hasPayment && payment >= 1)) return false; break;
-        case 'overdueOrders': if (status !== 'ordered' || isComplete) return false; const raw = r['Date-Ordered']; if (!raw) return false; const d = new Date(raw); if (isNaN(d.getTime()) || ((Date.now() - d.getTime()) / 86400000) < 180) return false; break;
-        case 'awaitingShipment': if (status !== 'ordered' || isComplete) return false; break;
-        case 'awaitingInvoice': if ((!isComplete && !isPartial) || hasInvoice) return false; break;
-        case 'awaitingPayment': if (!hasInvoice || (hasPayment && payment >= 1)) return false; break;
+      if (f.terms && r['Terms of Delivery'] !== f.terms) return false;
+      if (f.currency && getCleanCurrency(r['Price Unit']) !== f.currency) return false;
+      if (f.paymentType === 'domestic' && isForeignCurrency(r['Price Unit'])) return false;
+      if (f.paymentType === 'foreign' && !isForeignCurrency(r['Price Unit'])) return false;
+
+      if (state.orderFrom || state.orderTo) {
+        const raw = r['Date-Ordered'];
+        if (!raw) return false;
+
+        const d = new Date(raw);
+        if (isNaN(d.getTime())) return false;
+
+        const dDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+        if (state.orderFrom && dDay < new Date(state.orderFrom + 'T00:00:00')) return false;
+        if (state.orderTo && dDay > new Date(state.orderTo + 'T00:00:00')) return false;
       }
-    }
 
-    for (const key in state.dateFilters) {
-      const range = state.dateFilters[key]; if (!range) continue;
-      const from = range.from ? new Date(range.from + 'T00:00:00') : null; const to = range.to ? new Date(range.to + 'T00:00:00') : null;
-      const raw = r[key]; if (!raw) { if (from || to) return false; continue; }
-      const d = new Date(raw); if (isNaN(d.getTime())) { if (from || to) return false; continue; }
-      const dDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-      if (from && dDay < from) return false; if (to && dDay > to) return false;
-    }
+      // Order classification
+      // Order classification
+      if (state.quickPreset) {
+        const status = String(r.Status || '').trim().toLowerCase();
+        const orderSent = orderSentText(r);
 
-    if (f.globalSearch) { const haystack = Object.keys(r).map(k => String(r[k] ?? '')).join(' ').toLowerCase(); if (!haystack.includes(f.globalSearch)) return false; }
-    return true;
+        switch (state.quickPreset) {
+          case 'openOrders':
+            if (!isOpenOrderRow(r)) return false;
+            break;
+
+          case 'completedOrders':
+            if (!isCompletedOrderRow(r)) return false;
+            break;
+
+          case 'overdueOrders': {
+            if (status !== 'ordered') return false;
+            if (
+              hasCompleteShipment(r) ||
+              isCanceledRow(r) ||
+              isNoItemsRow(r)
+            ) return false;
+
+            const d = parseOrderDate(r['Date-Ordered']);
+            if (!d) return false;
+
+            const sixMonthsAgo = new Date();
+            sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
+
+            if (d >= sixMonthsAgo) return false;
+            break;
+          }
+
+          case 'awaitingShipment':
+            if (!isAwaitingShipmentRow(r)) return false;
+            break;
+
+          case 'awaitingInvoice':
+            if (!isAwaitingInvoiceRow(r)) return false;
+            break;
+
+          case 'awaitingPayment':
+            if (!isAwaitingPaymentRow(r)) return false;
+            break;
+        }
+      }
+
+      for (const key in state.dateFilters) {
+        const range = state.dateFilters[key];
+        if (!range) continue;
+
+        const from = range.from ? new Date(range.from + 'T00:00:00') : null;
+        const to = range.to ? new Date(range.to + 'T00:00:00') : null;
+
+        const raw = r[key];
+
+        if (!raw) {
+          if (from || to) return false;
+          continue;
+        }
+
+        const d = new Date(raw);
+
+        if (isNaN(d.getTime())) {
+          if (from || to) return false;
+          continue;
+        }
+
+        const dDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+        if (from && dDay < from) return false;
+        if (to && dDay > to) return false;
+      }
+
+      if (f.globalSearch) {
+        const haystack = Object.keys(r)
+          .map(k => String(r[k] ?? ''))
+          .join(' ')
+          .toLowerCase();
+
+        if (!haystack.includes(f.globalSearch)) return false;
+      }
+
+      return true;
   }
   function renderKPIRow1() {
     const rows = state.filteredRows;
     const totalRecords = rows.length;
     const totalOrders = rows.filter(r => String(r.Status || '').toLowerCase() === 'ordered').length;
-    const completed = rows.filter(r => (parseFloat(r['Payment Received']) || 0) >= 1).length;
-    const open = rows.filter(r => {
-      const status = String(r.Status || '').toLowerCase();
-      const paid = parseFloat(r['Payment Received']) || 0;
-      return status === 'ordered' && paid < 1;
-    }).length;
+    const completed = rows.filter(isCompletedOrderRow).length;
+    const open = rows.filter(isOpenOrderRow).length;
 
     // Success %: Ordered ÷ Offers with C
     const offersWithC = new Set();
@@ -935,30 +1124,23 @@ const App = (function () {
     }
   }
   function renderKPIOpenOrders(rows) {
-    const isOpen = r => {
-      const s = String(r.Status || '').toLowerCase();
-      const p = parseFloat(r['Payment Received']) || 0;
-      return s === 'ordered' && p < 1;
-    };
-    const openRows = rows.filter(isOpen);
+    const openRows = rows.filter(isOpenOrderRow);
 
-    const shipRows = [], invRows = [], payRows = [];
-    openRows.forEach(r => {
-      const ship = String(r['The order was sent'] || '');
-      const hasInv = !!r['sent invoice'];
-      const isComplete = ship.includes('(Complete)');
-      const isPartial = ship.includes('(Partial)');
-      const paid = parseFloat(r['Payment Received']) || 0;
+    const shipRows = openRows.filter(isAwaitingShipmentRow);
+    const invRows = openRows.filter(isAwaitingInvoiceRow);
+    const payRows = openRows.filter(isAwaitingPaymentRow);
 
-      if (!isComplete && !isPartial) shipRows.push(r);
-      else if ((isComplete || isPartial) && !hasInv) invRows.push(r);
-      if (hasInv && paid < 1) payRows.push(r);
-    });
+    document.getElementById('kpi-open-total').textContent =
+      openRows.length.toLocaleString('en-US');
 
-    document.getElementById('kpi-open-total').textContent = openRows.length.toLocaleString('en-US');
-    document.getElementById('kpi-open-awaiting-ship').textContent = shipRows.length.toLocaleString('en-US');
-    document.getElementById('kpi-open-awaiting-inv').textContent = invRows.length.toLocaleString('en-US');
-    document.getElementById('kpi-open-awaiting-pay').textContent = payRows.length.toLocaleString('en-US');
+    document.getElementById('kpi-open-awaiting-ship').textContent =
+      shipRows.length.toLocaleString('en-US');
+
+    document.getElementById('kpi-open-awaiting-inv').textContent =
+      invRows.length.toLocaleString('en-US');
+
+    document.getElementById('kpi-open-awaiting-pay').textContent =
+      payRows.length.toLocaleString('en-US');
 
     renderKpiBreakdown('kpi-bd-openTotal', openRows);
     renderKpiBreakdown('kpi-bd-awaitingShip', shipRows);
@@ -1026,7 +1208,7 @@ const App = (function () {
       const x = document.createElement('button'); x.innerHTML = '&times;'; x.onclick = () => { delete state.dateFilters[key]; applyFilters(); }; chip.appendChild(x); wrap.appendChild(chip);
     });
     if (state.quickPreset) {
-      const presetLabels = { openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Delayed Orders', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
+      const presetLabels = { openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Overdue Shipments', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
       const chip = document.createElement('span'); chip.className = 'filter-chip'; chip.style.cssText = 'background:#dbeafe;border-color:#93c5fd;color:#1e40af;';
       chip.innerHTML = `<span class="chip-key" style="color:#3b82f6;">Preset:</span> ${presetLabels[state.quickPreset] || state.quickPreset}`;
       const x = document.createElement('button'); x.innerHTML = '&times;'; x.onclick = () => { state.quickPreset = ''; applyFilters(); }; chip.appendChild(x); wrap.appendChild(chip);
@@ -1071,7 +1253,7 @@ const App = (function () {
       parts.push(`${dateLabels[key] || key}: ${r.from || '…'} → ${r.to || '…'}`);
     });
     if (state.quickPreset) {
-      const presetLabels = { openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Delayed Orders', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
+      const presetLabels = { openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Overdue Shipments', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
       parts.push(`Quick Filter: ${presetLabels[state.quickPreset] || state.quickPreset}`);
     }
     const stats = `Filtered: <b>${state.filteredRows.length}</b> of ${state.rows.length}`;
@@ -1231,8 +1413,50 @@ const App = (function () {
     })[0];
   }
 
+  function isAwaitingInvoiceRow(row) {
+      const ship = String(row['The order was sent'] || '').trim().toLowerCase();
+
+      // Exclude canceled and no-items
+      if (ship.includes('canceled by esa')) return false;
+      if (/\bno items?\b/.test(ship)) return false;
+
+      const isPartial = ship.includes('(partial)');
+      const isComplete = ship.includes('(complete)');
+
+      if (!isPartial && !isComplete) return false;
+
+      const invoiceRaw = row['sent invoice'];
+      const shipRaw = row['date sent'];
+
+      const hasInvoice = String(invoiceRaw ?? '').trim() !== '';
+
+      // No invoice date
+      if (!hasInvoice) return true;
+
+      // Complete shipment with invoice
+      if (isComplete) return false;
+
+      // Partial shipment: compare shipment and invoice dates
+      const shipDate = shipRaw ? new Date(shipRaw) : null;
+      const invoiceDate = new Date(invoiceRaw);
+
+      const validShipDate = shipDate && !isNaN(shipDate.getTime());
+      const validInvoiceDate = !isNaN(invoiceDate.getTime());
+
+      // Missing or invalid dates
+      if (!validShipDate || !validInvoiceDate) return true;
+
+      // New shipment after last invoice
+      return shipDate > invoiceDate;
+  }
+
   function getWaitingStatus(row) {
     const isOrdered = String(row.Status || '').toLowerCase() === 'ordered';
+
+    if (isAwaitingInvoiceRow(row)) {
+        return 'Awaiting Invoice';
+    }
+
     if (!isOrdered) return null;
     const ship = String(row['The order was sent'] || '');
     const hasShip = ship.includes('Complete') || ship.includes('Partial');
@@ -1253,7 +1477,8 @@ const App = (function () {
     
     const ship = String(row['The order was sent'] || '');
     const hasShip = ship.includes('Complete') || ship.includes('Partial');
-    const hasInv = !!row['sent invoice'];
+    const awaitingInvoice = isAwaitingInvoiceRow(row);
+    const hasInv = !!row['sent invoice'] && !awaitingInvoice;
     const isPaid = (parseFloat(row['Payment Received']) || 0) >= 1;
 
     let statusLabel = 'Status';
@@ -1266,8 +1491,10 @@ const App = (function () {
     let currentIdx = 0; 
     if (hasOffer) currentIdx = 1; 
     if (isOrdered || isFailed) currentIdx = 2; 
-    if (isOrdered && hasShip) currentIdx = 3; 
-    if (isOrdered && hasInv) currentIdx = 4; 
+    if (isOrdered && hasShip) currentIdx = 3;
+    if (isOrdered && hasInv) currentIdx = 4;
+
+    if (awaitingInvoice) currentIdx = 4;
     // اگر کامل پرداخت شده، ایندکس به 6 می‌رود تا همه سبز شوند
     if (isOrdered && isPaid) currentIdx = 6; 
 
@@ -1462,8 +1689,8 @@ const App = (function () {
         
         let pipeline = '—';
         const waitStatus = getWaitingStatus(r);
-        if (String(r.Status).toLowerCase() === 'ordered' && waitStatus) {
-          pipeline = waitStatus;
+        if (waitStatus) {
+            pipeline = waitStatus;
         }
         
         html += `<tr>
@@ -1478,7 +1705,7 @@ const App = (function () {
     // --- بخش جدید: تنظیم عنوان پنل و نمایش وضعیت Awaiting در هدر ---
     const waitStatus = getWaitingStatus(row);
     let headerBadge = '';
-    if (isOrdered && waitStatus) {
+    if (waitStatus) {
       let color = '#2563eb'; // آبی برای Awaiting
       if (waitStatus === 'Completed') color = '#16a34a'; // سبز
       else if (waitStatus === 'Awaiting Payment') color = '#d97706'; // نارنجی
@@ -1812,7 +2039,7 @@ const Reports = (function() {
             filtered.filter(r => String(r.Status || '').toLowerCase() === 'ordered').forEach(r => { data.push(extractRow(r)); });
         } 
         else if (type === 'delayedOrders') {
-            title = "Delayed Orders (> 180 days, not shipped)";
+            title = "Overdue Shipments (> 180 days, not shipped)";
             subtitle = "Calculated based on PO Date (older than 180 days & not fully shipped)";
             const cutoff = Date.now() - (180 * 86400000);
             
@@ -1837,36 +2064,34 @@ const Reports = (function() {
             });
         }
         else if (type === 'completedOrders') {
-            title = "Completed Orders (100% Paid)";
-            filtered.filter(r => (parseFloat(r['Payment Received']) || 0) >= 1).forEach(r => { data.push(extractRow(r)); });
+            title = "Completed Orders (100% Paid, Fully Shipped & Invoiced)";
+            filtered.filter(isCompletedOrderRow).forEach(r => {
+                data.push(extractRow(r));
+            });
         }
         else if (type === 'openOrders') {
-            title = "Open Orders (Ordered & Unpaid)";
-            filtered.filter(r => String(r.Status || '').toLowerCase() === 'ordered' && (parseFloat(r['Payment Received']) || 0) < 1).forEach(r => { data.push(extractRow(r)); });
+            title = "Open Orders (Ordered & Unpaid, Excluding Canceled/No Items)";
+            filtered.filter(isOpenOrderRow).forEach(r => {
+                data.push(extractRow(r));
+            });
         }
         else if (type === 'awaitingShipment') {
-            title = "Awaiting Shipment (Ordered, not fully shipped)";
-            filtered.filter(r => {
-                const status = String(r.Status || '').toLowerCase();
-                const ship = String(r['The order was sent'] || '');
-                
-                // ? دقیقاً مطابق منطق VBA (حذف Complete و Canceled)
-                return status === 'ordered' 
-                    && !ship.includes('(Complete)') 
-                    && !ship.includes('Canceled by ESA');
-            }).forEach(r => { data.push(extractRow(r)); });
+            title = "Awaiting Shipment (Ordered, Unpaid, Not Shipped)";
+            filtered.filter(isAwaitingShipmentRow).forEach(r => {
+                data.push(extractRow(r));
+            });
         }
         else if (type === 'awaitingInvoice') {
-            title = "Awaiting Invoice (Shipped, but not invoiced)";
-            filtered.filter(r => {
-                const ship = String(r['The order was sent'] || '');
-                const inv = !!r['sent invoice'];
-                return (ship.includes('Complete') || ship.includes('Partial')) && !inv;
-            }).forEach(r => { data.push(extractRow(r)); });
+            title = "Awaiting Invoice (Shipped, but not invoiced or shipment newer than invoice)";
+            filtered.filter(isAwaitingInvoiceRow).forEach(r => {
+                data.push(extractRow(r));
+            });
         }
         else if (type === 'awaitingPayment') {
             title = "Awaiting Payment (Invoice Sent, Not Fully Paid)";
-            filtered.filter(r => !!r['sent invoice'] && (parseFloat(r['Payment Received']) || 0) < 1).forEach(r => { data.push(extractRow(r)); });
+            filtered.filter(isAwaitingPaymentRow).forEach(r => {
+                data.push(extractRow(r));
+            });
         }
         else if (type === 'ordersByCustomer') {
             title = "Orders by Customer (Grouped)";
@@ -2642,7 +2867,7 @@ const Help = (function () {
           <tr><th style="text-align:left; padding:6px; border-bottom:1px solid #e5e7eb;">Preset</th><th style="text-align:left; padding:6px; border-bottom:1px solid #e5e7eb;">Logic</th></tr>
           <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Open Orders</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Status = Ordered AND Payment &lt; 100%.</td></tr>
           <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Completed Orders</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Payment = 100%.</td></tr>
-          <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Delayed Orders</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Ordered &gt; 180 days ago AND not fully shipped.</td></tr>
+          <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Overdue Shipments</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Ordered &gt; 180 days ago AND not fully shipped.</td></tr>
           <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Awaiting Shipment</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Ordered AND shipment not Complete.</td></tr>
           <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Awaiting Invoice</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Shipped (Complete or Partial) AND invoice not sent.</td></tr>
           <tr><td style="padding:6px;"><b>Awaiting Payment</b></td><td style="padding:6px;">Invoice sent AND Payment &lt; 100%.</td></tr>
@@ -2653,7 +2878,7 @@ const Help = (function () {
       html: `
         <ul>
           <li><b>All Ordered</b> — every Status = Ordered row.</li>
-          <li><b>Delayed Orders</b> — Ordered &gt; 180 days, not shipped.</li>
+          <li><b>Overdue Shipments</b> — Ordered &gt; 180 days, not shipped.</li>
           <li><b>Completed Orders</b> — fully paid.</li>
           <li><b>Open Orders</b> — Ordered &amp; unpaid.</li>
           <li><b>Awaiting Shipment / Invoice / Payment</b> — pipeline stages.</li>
@@ -2799,6 +3024,72 @@ const Help = (function () {
 })();
 document.addEventListener('DOMContentLoaded', () => Help.init());
 </script>
+<script>
+(function () {
+  const timeEl = document.getElementById('tehran-clock-time');
+  const gregorianEl = document.getElementById('tehran-clock-gregorian');
+  const jalaliEl = document.getElementById('tehran-clock-jalali');
 
+  if (!timeEl || !gregorianEl || !jalaliEl) return;
+
+  const timeFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Tehran',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+
+  const gregorianFormat = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Tehran',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  const jalaliFormat = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+    timeZone: 'Asia/Tehran',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  const persianDayWords = [
+    'یکم', 'دوم', 'سوم', 'چهارم', 'پنجم',
+    'ششم', 'هفتم', 'هشتم', 'نهم', 'دهم',
+    'یازدهم', 'دوازدهم', 'سیزدهم', 'چهاردهم', 'پانزدهم',
+    'شانزدهم', 'هفدهم', 'هجدهم', 'نوزدهم', 'بیستم',
+    'بیست‌ویکم', 'بیست‌ودوم', 'بیست‌وسوم', 'بیست‌وچهارم',
+    'بیست‌وپنجم', 'بیست‌وششم', 'بیست‌وهفتم',
+    'بیست‌وهشتم', 'بیست‌ونهم', 'سی‌ام', 'سی‌ویکم'
+  ];
+
+  const jalaliPartsFormat = new Intl.DateTimeFormat('en-US-u-ca-persian', {
+    timeZone: 'Asia/Tehran',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  function updateTehranClock() {
+    const now = new Date();
+
+    timeEl.textContent = timeFormat.format(now);
+    gregorianEl.textContent = gregorianFormat.format(now);
+    const parts = jalaliPartsFormat.formatToParts(now);
+    const day = Number(parts.find(p => p.type === 'day').value);
+    const month = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+      timeZone: 'Asia/Tehran',
+      month: 'long'
+    }).format(now);
+    const year = parts.find(p => p.type === 'year').value;
+
+    jalaliEl.textContent = `${persianDayWords[day - 1]} ${month} ${year}`;
+  }
+
+  updateTehranClock();
+  setInterval(updateTehranClock, 1000);
+})();
+</script>
 </body>
 </html>
