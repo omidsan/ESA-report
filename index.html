@@ -2889,16 +2889,55 @@ async function initApp() {
 
       try {
         const linksResp = await fetch(
-          './InquiryLinks.json?v=' + Date.now()
+          './InquiryLinks.enc.json?v=' + Date.now()
         );
 
         if (!linksResp.ok) {
-          throw new Error('InquiryLinks.json not found');
+          throw new Error('Encrypted InquiryLinks file not found');
         }
 
-        window.inquiryLinksData = await linksResp.json();
+        const enc = await linksResp.json();
+        const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
-        console.log('Inquiry links loaded successfully.');
+        const keyMaterial = await crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(input.value),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+
+        const key = await crypto.subtle.deriveKey(
+          {
+            name: 'PBKDF2',
+            salt: b64(enc.salt),
+            iterations: 300000,
+            hash: 'SHA-256'
+          },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+
+        const cipherText = b64(enc.data);
+        const tag = b64(enc.tag);
+        const combined = new Uint8Array(cipherText.length + tag.length);
+
+        combined.set(cipherText);
+        combined.set(tag, cipherText.length);
+
+        const decrypted = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64(enc.iv) },
+          key,
+          combined
+        );
+
+        window.inquiryLinksData = JSON.parse(
+          new TextDecoder().decode(decrypted)
+        );
+
+        console.log('Encrypted Inquiry links loaded successfully.');
       } catch (e) {
         console.warn('Inquiry documents unavailable:', e);
       }
