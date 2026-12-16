@@ -1720,12 +1720,12 @@ const App = (function () {
         "'": '&#39;'
       }[ch]));
 
+
     const inquiryId = String(row['Inquiry ID'] || '').trim();
-    const customerName = String(row.Customer || '').trim();
 
     const inquiryDocumentEntry =
-      window.inquiryLinksData?.customers?.[customerName]
-        ?.inquiries?.[inquiryId];
+      window.inquiryLinksData?.inquiriesById?.[inquiryId];
+
 
     const inquiryFiles = Array.isArray(inquiryDocumentEntry?.files)
       ? inquiryDocumentEntry.files.filter(f => f && f.url)
@@ -2933,9 +2933,45 @@ async function initApp() {
           combined
         );
 
-        window.inquiryLinksData = JSON.parse(
+
+        const parsedLinks = JSON.parse(
           new TextDecoder().decode(decrypted)
         );
+
+        if (
+          !parsedLinks ||
+          parsedLinks.version !== 2 ||
+          !parsedLinks.inquiriesById ||
+          typeof parsedLinks.inquiriesById !== 'object' ||
+          Array.isArray(parsedLinks.inquiriesById)
+        ) {
+          throw new Error('Invalid InquiryLinks schema. Expected version 2.');
+        }
+
+        for (const [inquiryId, entry] of Object.entries(parsedLinks.inquiriesById)) {
+          if (
+            !inquiryId.trim() ||
+            !entry ||
+            !Array.isArray(entry.files)
+          ) {
+            throw new Error(`Invalid Inquiry entry: ${inquiryId}`);
+          }
+
+          for (const file of entry.files) {
+            if (
+              !file ||
+              typeof file.name !== 'string' ||
+              !file.name.trim() ||
+              typeof file.url !== 'string' ||
+              !/^https:\/\/\S+$/i.test(file.url)
+            ) {
+              throw new Error(`Invalid file entry in Inquiry: ${inquiryId}`);
+            }
+          }
+        }
+
+        window.inquiryLinksData = parsedLinks;
+
 
         console.log('Encrypted Inquiry links loaded successfully.');
       } catch (e) {
