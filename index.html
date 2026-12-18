@@ -365,6 +365,173 @@
     font-size: 0.68rem;
     color: #6b7280;
   }
+
+  /* File Preview Modal */
+  .file-preview-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(15, 23, 42, 0.65);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .file-preview-modal.active {
+    display: flex;
+  }
+
+  .file-preview-container {
+    width: 100%;
+    max-width: 1000px;
+    height: 90vh;
+    background: #fff;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .file-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+  }
+
+  .file-preview-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1f2937;
+  }
+
+  .file-preview-close {
+    flex-shrink: 0;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 12px;
+    background: #e5e7eb;
+    color: #1f2937;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .file-preview-body {
+    flex: 1;
+    min-height: 0;
+    background: #f3f4f6;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .file-preview-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #fff;
+  }
+
+  .file-preview-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .file-preview-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+  }
+
+  .file-preview-footer a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 5px;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .file-preview-footer a:hover {
+    background: #1d4ed8;
+  }
+
+  @media (max-width: 600px) {
+    .file-preview-modal {
+      padding: 6px;
+    }
+
+    .file-preview-container {
+      height: 95vh;
+      border-radius: 7px;
+    }
+
+    .file-preview-header,
+    .file-preview-footer {
+      padding: 10px;
+    }
+  }
+
+/* Full Screen Preview */
+.file-preview-modal:fullscreen {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: #fff;
+}
+
+.file-preview-modal:fullscreen .file-preview-container {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  border-radius: 0;
+}
+
+.file-preview-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Full Screen Fallback */
+.file-preview-modal.fullscreen-fallback {
+  padding: 0;
+}
+
+.file-preview-modal.fullscreen-fallback .file-preview-container {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+}
+
+/* Mobile Full Screen */
+@media (max-width: 768px) {
+  .file-preview-modal:fullscreen .file-preview-container,
+  .file-preview-modal.fullscreen-fallback .file-preview-container {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1736,32 +1903,27 @@ const App = (function () {
         <div class="inquiry-documents-title">
           Inquiry Documents
         </div>
+
         ${
           inquiryFiles.length
             ? inquiryFiles.map(file => {
                 const fileName = escapeHtml(file.name || 'Document');
-                const openUrl = escapeHtml(file.url);
-                const downloadUrl = escapeHtml(
-                  String(file.url).replace('dl=0', 'dl=1')
-                );
+                const fileUrl = escapeHtml(file.url);
 
                 return `
                   <div class="inquiry-document">
-                    <div class="inquiry-document-name">
+                    <span class="inquiry-document-name">
                       ${fileName}
-                    </div>
-                    <div class="inquiry-document-actions">
-                      <a href="${openUrl}"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Open
-                      </a>
-                      <a href="${downloadUrl}"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Download
-                      </a>
-                    </div>
+                    </span>
+
+                    <button
+                      type="button"
+                      class="preview-button"
+                      data-file-name="${fileName}"
+                      data-file-url="${fileUrl}"
+                      onclick="openFilePreview(this)">
+                      Preview
+                    </button>
                   </div>
                 `;
               }).join('')
@@ -1773,6 +1935,7 @@ const App = (function () {
                 }
               </div>`
         }
+
       </div>
     `;
 
@@ -3291,5 +3454,226 @@ document.addEventListener('DOMContentLoaded', () => Help.init());
   setInterval(updateTehranClock, 1000);
 })();
 </script>
+
+<!-- File Preview Modal -->
+<div id="file-preview-modal" class="file-preview-modal">
+
+  <div class="file-preview-container">
+
+    <!-- Header -->
+
+    <div class="file-preview-header">
+      <div id="file-preview-title" class="file-preview-title">
+        File Preview
+      </div>
+
+      <div class="file-preview-header-actions">
+        <button
+          type="button"
+          id="file-preview-fullscreen"
+          class="file-preview-fullscreen"
+          aria-label="Toggle fullscreen">
+          Full Screen
+        </button>
+
+        <button
+          type="button"
+          id="file-preview-close"
+          class="file-preview-close"
+          aria-label="Close preview">
+          Close
+        </button>
+      </div>
+    </div>
+
+
+    <!-- Preview Area -->
+    <div id="file-preview-body" class="file-preview-body">
+      <div style="color:#6b7280; font-size:0.9rem;">
+        Loading preview...
+      </div>
+    </div>
+
+    <!-- Footer -->
+
+    <div class="file-preview-footer">
+      <a
+        id="file-preview-download"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer">
+        Download
+      </a>
+    </div>
+
+
+      <a
+        id="file-preview-download"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer">
+        Download
+      </a>
+
+    </div>
+
+  </div>
+</div>
+<script>
+// === File Preview Modal Logic ===
+(function () {
+  const modal = document.getElementById('file-preview-modal');
+  const title = document.getElementById('file-preview-title');
+  const body = document.getElementById('file-preview-body');
+  const closeButton = document.getElementById('file-preview-close');
+  const fullscreenButton = document.getElementById('file-preview-fullscreen');
+  const downloadButton = document.getElementById('file-preview-download');
+
+
+  if (!modal || !title || !body || !closeButton ||
+      !fullscreenButton || !downloadButton) {
+    console.error('File Preview Modal elements were not found.');
+    return;
+  }
+
+
+
+async function closePreview() {
+  try {
+    if (document.fullscreenElement === modal) {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.error('Could not exit fullscreen:', error);
+  }
+
+  modal.classList.remove('fullscreen-fallback');
+  modal.classList.remove('active');
+  body.replaceChildren();
+
+  updateFullscreenButton();
+}
+
+
+  function createDropboxUrl(originalUrl, mode) {
+    const url = new URL(originalUrl);
+
+    url.searchParams.delete('dl');
+    url.searchParams.delete('raw');
+
+    if (mode === 'download') {
+      url.searchParams.set('dl', '1');
+    } else if (mode === 'preview') {
+      url.searchParams.set('raw', '1');
+    }
+
+    return url.href;
+  }
+
+  window.openFilePreview = function (fileElement) {
+    const fileName = fileElement.dataset.fileName || 'Document';
+    const fileUrl = fileElement.dataset.fileUrl;
+
+    if (!fileUrl) {
+      console.error('File URL is missing.');
+      return;
+    }
+
+    let originalUrl;
+
+    try {
+      originalUrl = new URL(fileUrl);
+
+      if (originalUrl.protocol !== 'https:') {
+        throw new Error('Only HTTPS file links are allowed.');
+      }
+    } catch (error) {
+      console.error('Invalid file URL:', error);
+      return;
+    }
+
+    const extension = fileName.split('.').pop().toLowerCase();
+
+    title.textContent = fileName;
+    body.replaceChildren();
+
+    downloadButton.href = createDropboxUrl(originalUrl.href, 'download');
+
+    const previewUrl = createDropboxUrl(originalUrl.href, 'preview');
+
+    if (extension === 'pdf') {
+      const iframe = document.createElement('iframe');
+
+      iframe.src = previewUrl;
+      iframe.title = fileName;
+
+      body.appendChild(iframe);
+
+    } else if (
+      ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg'].includes(extension)
+    ) {
+      const img = document.createElement('img');
+
+      img.src = previewUrl;
+      img.alt = fileName;
+
+      body.appendChild(img);
+
+    } else {
+      const message = document.createElement('div');
+
+      message.style.cssText =
+        'padding:24px;text-align:center;color:#4b5563;font-size:0.9rem;';
+
+      message.textContent =
+        'Preview is not available for this file type. Use Open or Download.';
+
+      body.appendChild(message);
+    }
+
+    modal.classList.add('active');
+  };
+
+  function updateFullscreenButton() {
+    const isFullscreen = document.fullscreenElement === modal;
+
+    fullscreenButton.textContent = isFullscreen
+      ? 'Exit Full Screen'
+      : 'Full Screen';
+  }
+
+  fullscreenButton.addEventListener('click', async function () {
+    try {
+      if (document.fullscreenElement === modal) {
+        await document.exitFullscreen();
+      } else {
+        await modal.requestFullscreen();
+      }
+    } catch (error) {
+      console.error('Fullscreen mode is not available:', error);
+      modal.classList.toggle('fullscreen-fallback');
+    }
+
+    updateFullscreenButton();
+  });
+
+  document.addEventListener('fullscreenchange', updateFullscreenButton);
+
+  closeButton.addEventListener('click', closePreview);
+
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) {
+      closePreview();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && modal.classList.contains('active')) {
+      closePreview();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
