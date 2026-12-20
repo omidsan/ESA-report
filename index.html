@@ -174,13 +174,16 @@
   
   /* تنظیمات جدول اصلی */
   table { width: 100%; border-collapse: collapse; font-size: 0.82rem; table-layout: auto; }
-  th:nth-child(4), td:nth-child(4) { width: 100px !important; max-width: 100px !important; }
+
 
   /* تنظیمات جدول گزارشات */
   .report-table { width:100%; border-collapse:collapse; font-size:0.8rem; table-layout: auto; }
   .report-table th, .report-table td { padding:8px 6px; }
   .report-table th, .report-table td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .report-table th { background:#f3f4f6; color:#374151; font-weight:600; padding:8px; text-align:left; border-bottom:2px solid #e5e7eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .report-table th {
+    position: sticky;
+    top: 0;
+    z-index: 5; background:#f3f4f6; color:#374151; font-weight:600; padding:8px; text-align:left; border-bottom:2px solid #e5e7eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .report-table td { padding:8px; border-bottom:1px solid #e5e7eb; color:#4b5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .report-table tfoot tr { position: sticky; bottom: 0; z-index: 4; }
   .report-table tfoot td { background: #f3f4f6; border-top: 2px solid #6b7280; padding: 8px 6px; white-space: nowrap; }
@@ -268,6 +271,204 @@
       margin-bottom: 12px !important;
     }
   }
+
+  /* === ESA Simple Management Print Template === */
+  @page {
+    size: A4 landscape;
+    margin: 12mm 9mm 15mm;
+
+    @bottom-left {
+      content: "ESA | Sales Report";
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+
+    @bottom-right {
+      content: "Page " counter(page);
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+
+  @media print {
+    body {
+      background: #fff !important;
+      color: #222 !important;
+      font-family: Arial, sans-serif !important;
+      padding: 0 !important;
+    }
+
+    /* Simple report heading */
+    .esa-compact-header {
+      display: block !important;
+      padding: 0 0 7px !important;
+      margin: 0 0 8px !important;
+      border: 0 !important;
+      border-bottom: 1px solid #999 !important;
+      border-radius: 0 !important;
+      background: #fff !important;
+      box-shadow: none !important;
+    }
+
+    .esa-compact-header > div:first-child::before {
+      content: "ESA";
+      display: block;
+      font-size: 10pt;
+      font-weight: bold;
+      color: #222;
+      margin-bottom: 2px;
+    }
+
+    .esa-compact-header .page-title {
+      font-size: 14pt !important;
+      font-weight: bold !important;
+      color: #222 !important;
+    }
+
+    .esa-compact-header .page-subtitle {
+      font-size: 8pt !important;
+      color: #555 !important;
+    }
+
+    /* Remove KPI cards and decorative containers */
+    #kpi-row-1,
+    #kpi-row-open,
+    #kpi-basis,
+    .esa-results-kpis .kpi-card {
+      display: none !important;
+    }
+
+    .esa-filter-summary-row {
+      display: block !important;
+      margin: 0 0 10px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    #print-filters-summary {
+      display: block !important;
+      font-size: 8pt !important;
+      line-height: 1.5 !important;
+      color: #333 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+
+    .esa-table-actions {
+      display: none !important;
+    }
+
+    /* Content-based table widths */
+    .table-wrap {
+      width: 100% !important;
+      max-height: none !important;
+      overflow: visible !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    #report-table {
+      width: 100% !important;
+      table-layout: auto !important;
+      border-collapse: collapse !important;
+      font-size: 7.5pt !important;
+    }
+
+    #report-table colgroup col {
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+    }
+
+    #report-table th,
+    #report-table td {
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      padding: 4px 5px !important;
+      border: 1px solid #ccc !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+    }
+
+    #report-table th {
+      white-space: nowrap !important;
+      overflow-wrap: normal !important;
+      word-break: keep-all !important;
+      font-size: 6.8pt !important;
+      padding: 5px 4px !important;
+    }
+
+    #report-table td {
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+      word-break: normal !important;
+    }
+
+    #report-table th {
+      background: #eee !important;
+      color: #222 !important;
+      font-weight: bold !important;
+      position: static !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    #report-table thead {
+      display: table-header-group !important;
+    }
+
+    #report-table tr {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    #report-table .column-resize-handle {
+      display: none !important;
+    }
+
+    .card {
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+    /* Final print refinements */
+    .esa-help-btn,
+    #help-btn,
+    #page-subtitle {
+      display: none !important;
+    }
+
+    .esa-compact-header .page-title {
+      font-size: 0 !important;
+    }
+
+    .esa-compact-header .page-title::after {
+      content: "Sales Report";
+      font-size: 14pt;
+      font-weight: bold;
+      color: #222;
+    }
+
+    #report-table th:first-child,
+    #report-table td:first-child {
+      width: 42px !important;
+      min-width: 42px !important;
+      max-width: 42px !important;
+      white-space: nowrap !important;
+      text-align: center !important;
+      overflow-wrap: normal !important;
+      word-break: keep-all !important;
+    }
+  /* === End ESA Simple Management Print Template === */
+
   /* Side Panel Styles */
   .link-clickable { color: #2563eb; cursor: pointer; font-weight: 600; }
   .link-clickable:hover { text-decoration: underline; }
@@ -1095,6 +1296,9 @@
   }
 
   .report-table th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
     background: #eaf0f7;
     color: #425a78;
     border-bottom: 1px solid #d4dfeb;
@@ -1614,10 +1818,30 @@
     border-spacing: 0;
     width: 100%;
     font-size: 12.5px;
+    table-layout: fixed;
 }
 
+
+/* Main results table - fixed header */
+.esa-main .table-wrap {
+    overflow: auto;
+    position: relative;
+}
+.esa-main #report-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.esa-main #report-table thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+    background: #172b4d;
+}
 /* Table header */
 .esa-main #report-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background: #172b4d;
     color: #ffffff;
     font-weight: 650;
@@ -2527,6 +2751,274 @@ body:has(#active-filters:empty):has(#search-chip-wrap:empty)
 #filter-card {
     overflow: visible !important;
 }
+
+/* Inquiry panel - compact management layout */
+.inquiry-section {
+  margin: 0 0 9px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid #e8edf3;
+}
+.inquiry-section:last-of-type { border-bottom: none; }
+.inquiry-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.inquiry-section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 20px;
+  border-radius: 4px;
+  background: #eaf1fb;
+  color: #315d91;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+.inquiry-section-title {
+  color: #294766;
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.25px;
+}
+.inquiry-section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 12px;
+  padding-left: 1px;
+}
+.inquiry-field {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.inquiry-field-label {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #8492a5;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.inquiry-field-value {
+  min-width: 0;
+  color: #253d5b;
+  font-size: 0.74rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.inquiry-status-value { font-weight: 750; }
+@media (max-width: 480px) {
+  .inquiry-section-grid { grid-template-columns: 1fr; }
+}
+.inquiry-section {
+  margin: 0 0 17px;
+  padding: 0 0 15px;
+  border-bottom: 1px solid #e5eaf1;
+}
+.inquiry-section:last-of-type { border-bottom: none; }
+.inquiry-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 13px;
+}
+.inquiry-section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 25px;
+  border-radius: 6px;
+  background: #eaf1fb;
+  color: #315d91;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+.inquiry-section-title {
+  color: #294766;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.45px;
+}
+.inquiry-section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 12px;
+  padding-left: 2px;
+}
+.inquiry-field { min-width: 0; }
+.inquiry-field-label {
+  margin-bottom: 4px;
+  color: #8492a5;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.inquiry-field-value {
+  color: #253d5b;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.inquiry-status-value { font-weight: 750; }
+@media (max-width: 480px) {
+  .inquiry-section-grid { grid-template-columns: 1fr; }
+}
+
+/* Inquiry panel - clean management design */
+#panel-body:has(.inquiry-section) {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-section {
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 9px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 7px;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-section-number {
+  display: none;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-section-title {
+  color: #355779;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.35px;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-section-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 0;
+  border: none;
+  overflow: visible;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  gap: 4px;
+  padding: 7px 8px;
+  border: 1px solid #edf1f5;
+  border-radius: 5px;
+  background: #f8fafc;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-field-label {
+  margin: 0;
+  color: #8290a2;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-field-value {
+  min-width: 0;
+  color: #2d435d;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#panel-body:has(.inquiry-section) .inquiry-documents {
+  grid-column: 1 / -1;
+}
+
+
+/* Inquiry panel - modern ERP final design */
+#panel-body:has(.inquiry-section) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#panel-body:has(.inquiry-section) .inquiry-section {
+  margin: 0;
+  padding: 0 0 11px;
+  border: 0;
+  border-bottom: 1px solid #e7edf4;
+  min-width: 0;
+}
+#panel-body:has(.inquiry-section) .inquiry-section:last-of-type {
+  border-bottom: 0;
+}
+#panel-body:has(.inquiry-section) .inquiry-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 7px 10px;
+  background: #f1f5fa;
+  border-left: 3px solid #7899bd;
+  border-radius: 3px;
+}
+#panel-body:has(.inquiry-section) .inquiry-section-number {
+  display: none;
+}
+#panel-body:has(.inquiry-section) .inquiry-section-title {
+  color: #355779;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+}
+#panel-body:has(.inquiry-section) .inquiry-section-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 14px;
+  padding: 0 3px;
+  border: 0;
+}
+#panel-body:has(.inquiry-section) .inquiry-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 0 7px;
+  border: 0;
+  border-bottom: 1px solid #f0f3f7;
+  border-radius: 0;
+  background: transparent;
+}
+#panel-body:has(.inquiry-section) .inquiry-field-label {
+  margin: 0;
+  color: #8795a7;
+  font-size: 10px;
+  font-weight: 500;
+}
+#panel-body:has(.inquiry-section) .inquiry-field-value {
+  min-width: 0;
+  color: #263f5c;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#panel-body:has(.inquiry-section) .inquiry-documents {
+  grid-column: 1 / -1;
+}
+@media (max-width: 480px) {
+  #panel-body:has(.inquiry-section) .inquiry-section-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 </style>
 
 
@@ -3008,7 +3500,7 @@ const App = (function () {
     { key: 'Product', label: 'Product' }, { key: 'Inquiry No', label: 'Inquiry No' },
     { key: 'Brand', label: 'Brand' }, { key: 'Date Of Inquiry Customer', label: 'INQ Date' },
     { key: 'PI', label: 'PI' }, { key: 'Status', label: 'Status' },
-    { key: 'Date-Ordered', label: 'Status Date' }, { key: 'Price', label: 'PO Amount' },
+    { key: 'Date-Ordered', label: 'Status Date' }, { key: 'Price', label: 'AMOUNT' },
     { key: 'Price Unit', label: 'Currency' }, { key: 'Terms of Delivery', label: 'Term' },
     { key: 'The order was sent', label: 'Shipment Status' }, { key: 'date sent', label: 'Last Ship Date' },
     { key: 'sent invoice', label: 'Last Invoice' }, { key: 'Payment Received', label: 'Paid %' },
@@ -3028,6 +3520,35 @@ const App = (function () {
   ];
 
   const LS_KEY = 'esa_hidden_columns_v2';
+  const ORDER_LS_KEY = 'esa_column_order_v1';
+  const WIDTH_LS_KEY = 'esa_column_widths_v1';
+
+  function loadColumnWidths() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(WIDTH_LS_KEY) || '{}');
+      return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+
+  function loadColumnOrder() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ORDER_LS_KEY) || 'null');
+      if (Array.isArray(saved)) {
+        const validKeys = COLUMNS.filter(c => c.key !== '__row__').map(c => c.key);
+        const uniqueSaved = [...new Set(saved)].filter(key => validKeys.includes(key));
+        return ['__row__', ...uniqueSaved, ...validKeys.filter(key => !uniqueSaved.includes(key))];
+      }
+    } catch (e) {}
+    return COLUMNS.map(c => c.key);
+  }
+
+  function getOrderedColumns() {
+    const columnMap = new Map(COLUMNS.map(c => [c.key, c]));
+    return state.columnOrder.map(key => columnMap.get(key)).filter(Boolean);
+  }
   
   function loadHidden() {
     try {
@@ -3048,7 +3569,9 @@ const App = (function () {
     quickPreset: '', 
     orderFrom: '', 
     orderTo: '',
-    hiddenColumns: loadHidden()
+    hiddenColumns: loadHidden(),
+    columnOrder: loadColumnOrder(),
+    columnWidths: loadColumnWidths()
   };
 
   const dom = {
@@ -3157,13 +3680,105 @@ const App = (function () {
     if (colsBtn && colsPanel) {
       colsPanel.innerHTML = COLUMNS.filter(c => c.key !== '__row__').map(c => {
         const checked = state.hiddenColumns.has(c.key) ? '' : 'checked';
-        return `<label><input type="checkbox" data-key="${c.key}" ${checked}> ${c.label}</label>`;
+        return `<label class="column-setting-row" draggable="true" data-key="${c.key}" style="display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #f1f5f9;cursor:grab;"><span class="column-drag-handle" title="Drag to reorder" style="color:#94a3b8;font-size:16px;cursor:grab;">⠿</span><input type="checkbox" data-key="${c.key}" ${checked}> <span>${c.label}</span></label>`;
       }).join('');
+      const resetColumnsBtn = document.createElement('button');
+      resetColumnsBtn.type = 'button';
+      resetColumnsBtn.textContent = 'Reset to Default';
+      resetColumnsBtn.style.cssText = 'display:block;width:100%;margin-top:10px;padding:8px;border:1px solid #cbd5e1;border-radius:5px;background:#f8fafc;color:#334155;cursor:pointer;font-size:12px;';
+      colsPanel.appendChild(resetColumnsBtn);
+
+      resetColumnsBtn.addEventListener('click', () => {
+        state.hiddenColumns = new Set(DEFAULT_HIDDEN);
+        state.columnOrder = COLUMNS.map(c => c.key);
+        state.columnWidths = {};
+
+        localStorage.setItem(LS_KEY, JSON.stringify([...state.hiddenColumns]));
+        localStorage.setItem(ORDER_LS_KEY, JSON.stringify(state.columnOrder.filter(key => key !== '__row__')));
+        localStorage.removeItem(WIDTH_LS_KEY);
+
+        const rowsByKey = new Map(
+          [...colsPanel.querySelectorAll('.column-setting-row')].map(row => [row.getAttribute('data-key'), row])
+        );
+
+        COLUMNS.filter(c => c.key !== '__row__').forEach(c => {
+          const row = rowsByKey.get(c.key);
+          if (row) {
+            row.querySelector('input[type="checkbox"]').checked = !state.hiddenColumns.has(c.key);
+            colsPanel.appendChild(row);
+          }
+        });
+
+        render();
+      });
       colsPanel.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.addEventListener('change', () => {
           if (cb.checked) state.hiddenColumns.delete(cb.getAttribute('data-key'));
           else state.hiddenColumns.add(cb.getAttribute('data-key'));
           localStorage.setItem(LS_KEY, JSON.stringify([...state.hiddenColumns]));
+          render();
+        });
+      });
+      let draggedColumnKey = null;
+
+      colsPanel.querySelectorAll('.column-setting-row').forEach(item => {
+        item.addEventListener('dragstart', (e) => {
+          draggedColumnKey = item.getAttribute('data-key');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', draggedColumnKey);
+          item.style.opacity = '0.4';
+        });
+
+        item.addEventListener('dragend', () => {
+          item.style.opacity = '1';
+          colsPanel.querySelectorAll('.column-setting-row').forEach(row => {
+            row.style.borderTop = '';
+          });
+        });
+
+        item.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          item.style.borderTop = '2px solid #2563eb';
+        });
+
+        item.addEventListener('dragleave', () => {
+          item.style.borderTop = '';
+        });
+
+        item.addEventListener('drop', (e) => {
+          e.preventDefault();
+          item.style.borderTop = '';
+
+          const targetKey = item.getAttribute('data-key');
+          if (!draggedColumnKey || draggedColumnKey === targetKey) return;
+
+          const draggedItem = colsPanel.querySelector(
+            '.column-setting-row[data-key="' + draggedColumnKey + '"]'
+          );
+
+          if (!draggedItem) return;
+
+          const rect = item.getBoundingClientRect();
+          const insertAfter = e.clientY > rect.top + rect.height / 2;
+
+          colsPanel.insertBefore(
+            draggedItem,
+            insertAfter ? item.nextSibling : item
+          );
+
+          const newOrder = ['__row__'];
+          colsPanel.querySelectorAll('.column-setting-row').forEach(row => {
+            newOrder.push(row.getAttribute('data-key'));
+          });
+
+          state.columnOrder = newOrder;
+          localStorage.setItem(
+            ORDER_LS_KEY,
+            JSON.stringify(newOrder.filter(key => key !== '__row__'))
+          );
+
+          draggedColumnKey = null;
           render();
         });
       });
@@ -3613,7 +4228,7 @@ const App = (function () {
       const presetLabels = { openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Overdue Shipments', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
       parts.push(`Quick Filter: ${presetLabels[state.quickPreset] || state.quickPreset}`);
     }
-    const stats = `Filtered: <b>${state.filteredRows.length}</b> of ${state.rows.length}`;
+    const stats = `Total Records: <b>${state.filteredRows.length}</b>`;
     if (!parts.length) return stats;
     return `${stats}<br><b>Active Filters:</b> ${parts.join(' &nbsp;|&nbsp; ')}`;
   }
@@ -3641,7 +4256,7 @@ const App = (function () {
       return state.sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
     }) : state.filteredRows;
 
-    const visibleCols = COLUMNS.filter(c => c.key === '__row__' || !state.hiddenColumns.has(c.key));
+    const visibleCols = getOrderedColumns().filter(c => c.key === '__row__' || !state.hiddenColumns.has(c.key));
     const isOrderedFilter = (dom.filters.status().value || '').toLowerCase() === 'ordered' || state.quickPreset !== '';
     
     const tableEl = document.getElementById('report-table');
@@ -3650,10 +4265,23 @@ const App = (function () {
       const colgroup = document.createElement('colgroup');
       visibleCols.forEach(c => {
         const col = document.createElement('col');
-        if (c.key === 'Inquiry No') col.style.maxWidth = '140px';
-        else if (c.key === 'Customer') col.style.maxWidth = '180px';
-        else if (c.key === 'PI') col.style.maxWidth = '120px';
-        else if (c.key === 'Product') col.style.maxWidth = '120px';
+        const savedWidth = Number(state.columnWidths[c.key]);
+        if (savedWidth >= 45 && savedWidth <= 700) {
+          col.style.width = savedWidth + 'px';
+          col.style.minWidth = savedWidth + 'px';
+          col.style.maxWidth = savedWidth + 'px';
+        }
+        if (!(savedWidth >= 45 && savedWidth <= 700)) {
+          if (c.key === '__row__') {
+            col.style.width = '55px';
+            col.style.minWidth = '55px';
+            col.style.maxWidth = '55px';
+          }
+          if (c.key === 'Inquiry No') col.style.maxWidth = '140px';
+          else if (c.key === 'Customer') col.style.maxWidth = '180px';
+          else if (c.key === 'PI') col.style.maxWidth = '120px';
+          else if (c.key === 'Product') col.style.maxWidth = '120px';
+        }
         colgroup.appendChild(col);
       });
       tableEl.insertBefore(colgroup, tableEl.firstChild);
@@ -3665,16 +4293,52 @@ const App = (function () {
       const isDateCol = DATE_FILTER_KEYS.includes(c.key);
       const hasRange = state.dateFilters[c.key] && (state.dateFilters[c.key].from || state.dateFilters[c.key].to);
       const btn = isDateCol ? `<span class="date-filter-btn${hasRange ? ' active' : ''}" data-key="${c.key}">▾</span>` : '';
-      return `<th onclick="App.sortTable('${c.key}')">${label}${icon}${btn}</th>`;
+      return `<th data-col-key="${c.key}" onclick="App.sortTable('${c.key}')" style="position:relative;">${label}${icon}${btn}<span class="column-resize-handle" data-resize-key="${c.key}" title="Drag to resize" style="position:absolute;top:0;right:0;width:8px;height:100%;cursor:col-resize;user-select:none;z-index:5;"></span></th>`;
     }).join('') + '</tr>';
 
+    dom.tableHead().querySelectorAll('.column-resize-handle').forEach(handle => {
+      handle.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const key = handle.getAttribute('data-resize-key');
+        const th = handle.parentElement;
+        const colIndex = visibleCols.findIndex(c => c.key === key);
+        const col = tableEl.querySelectorAll('colgroup col')[colIndex];
+
+        if (!col) return;
+
+        const startX = e.clientX;
+        const startWidth = th.getBoundingClientRect().width;
+
+        const onMove = (moveEvent) => {
+          const newWidth = Math.max(45, Math.min(700, startWidth + moveEvent.clientX - startX));
+          col.style.width = newWidth + 'px';
+          col.style.minWidth = newWidth + 'px';
+          col.style.maxWidth = newWidth + 'px';
+        };
+
+        const onUp = () => {
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseup', onUp);
+
+          const finalWidth = Math.round(col.getBoundingClientRect().width);
+          state.columnWidths[key] = finalWidth;
+
+          localStorage.setItem(WIDTH_LS_KEY, JSON.stringify(state.columnWidths));
+        };
+
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+      });
+    });
     dom.tableHead().querySelectorAll('.date-filter-btn').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); openDatePopup(btn.getAttribute('data-key'), btn.parentElement); }));
 
     if (!rows.length) { dom.tableBody().innerHTML = `<tr><td colspan="${visibleCols.length}" class="empty-state">No records found.</td></tr>`; return; }
 
     dom.tableBody().innerHTML = rows.map((r, idx) => {
       const mainRow = '<tr class="main-row" data-idx="' + idx + '">' + visibleCols.map(c => {
-        if (c.key === '__row__') return `<td style="color:#9ca3af;text-align:right;white-space:nowrap;"><span class="expand-btn" data-idx="${idx}" style="display:inline-block;width:14px;cursor:pointer;color:#2563eb;user-select:none;">▶</span> ${idx + 1}</td>`;
+        if (c.key === '__row__') return `<td style="color:#9ca3af;text-align:right;white-space:nowrap;">${idx + 1}</td>`;
         let val = r[c.key] ?? '';
         if (DATE_FILTER_KEYS.includes(c.key)) val = formatDate(val);
         else if (c.key === 'The order was sent') val = formatOrderSent(val);
@@ -3700,38 +4364,9 @@ const App = (function () {
         return `<td title="${String(val).replace(/"/g, '&quot;')}">${val}</td>`;
       }).join('') + '</tr>';
 
-      const detailRow = '<tr class="detail-row" data-idx="' + idx + '" style="display:none;background:#f9fafb;">' +
-        '<td colspan="' + visibleCols.length + '" style="padding:8px 12px;">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:20px;font-size:0.78rem;">' +
-            '<div><div style="font-size:0.65rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.03em;">Last Offer to Customer</div><div>' + (r['Actions Final sent Offer'] || '—') + '</div></div>' +
-            '<div><div style="font-size:0.65rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.03em;">Last Action Date</div><div>' + (r['Date AF'] ? formatDate(r['Date AF']) : '—') + '</div></div>' +
-          '</div>' +
-        '</td>' +
-      '</tr>';
-
-      return mainRow + detailRow;
+      return mainRow;
     }).join('');
 
-    dom.tableBody().querySelectorAll('.expand-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const idx = btn.getAttribute('data-idx');
-        const detail = dom.tableBody().querySelector('.detail-row[data-idx="' + idx + '"]');
-        dom.tableBody().querySelectorAll('.detail-row').forEach(d => {
-          if (d !== detail) { d.style.display = 'none'; }
-        });
-        dom.tableBody().querySelectorAll('.expand-btn').forEach(b => {
-          if (b !== btn) b.textContent = '▶';
-        });
-        if (detail.style.display === 'none') {
-          detail.style.display = '';
-          btn.textContent = '▼';
-        } else {
-          detail.style.display = 'none';
-          btn.textContent = '▶';
-        }
-      });
-    });
 
     document.querySelectorAll('.quick-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-preset') === state.quickPreset));
     updateOrderDateVisibility();
@@ -4008,21 +4643,46 @@ const App = (function () {
     }
 
     // ساخت بدنه پنل (استپر و جدول جزئیات)
-    let html = getStepperHtml(row);
+    let html = "";
     
-    html += `<div class="panel-grid">
-      <div class="panel-grid-label">Product</div><div class="panel-grid-value">${row.Product || '—'}</div>
-      <div class="panel-grid-label">INQ Date</div><div class="panel-grid-value">${formatDate(row['Date Of Inquiry Customer']) || '—'}</div>
-      <div class="panel-grid-label">PI</div><div class="panel-grid-value">${(row['PI-C'] || '') + (row['PI-T'] ? ' / ' + row['PI-T'] : '') || '—'}</div>
-      <div class="panel-grid-label">Final Action</div><div class="panel-grid-value">${row['Actions Final sent Offer'] || '—'}</div>
-      <div class="panel-grid-label">Action Date</div><div class="panel-grid-value">${formatDate(row['Date AF']) || '—'}</div>
-      <div class="panel-grid-label">Status</div><div class="panel-grid-value" style="font-weight:700;">${statusText}</div>
-      <div class="panel-grid-label">${dateLabel}</div><div class="panel-grid-value">${dateValue || '—'}</div>
-      <div class="panel-grid-label">Shipment</div><div class="panel-grid-value">${formatOrderSent(row['The order was sent']) || '—'}</div>
-      <div class="panel-grid-label">Invoice</div><div class="panel-grid-value">${formatDate(row['sent invoice']) || '—'}</div>
-      <div class="panel-grid-label">Payment</div><div class="panel-grid-value">${formatPayment(row['Payment Received']) || '0%'}</div>
-    </div>`;
+    html += `
+      <div class="inquiry-section">
+        <div class="inquiry-section-heading">
+          <span class="inquiry-section-number">01</span>
+          <span class="inquiry-section-title">INQUIRY INFORMATION</span>
+        </div>
+        <div class="inquiry-section-grid">
+          <div class="inquiry-field"><div class="inquiry-field-label">Inquiry No.</div><div class="inquiry-field-value">${row['Inquiry No'] || '—'}</div></div>
+          <div class="inquiry-field"><div class="inquiry-field-label">Received Date</div><div class="inquiry-field-value">${formatDate(row['Date Of Inquiry Customer']) || '—'}</div></div>
+          <div class="inquiry-field"><div class="inquiry-field-label">Product</div><div class="inquiry-field-value">${row.Product || '—'}</div></div>
+        </div>
+      </div>
 
+      <div class="inquiry-section">
+        <div class="inquiry-section-heading">
+          <span class="inquiry-section-number">02</span>
+          <span class="inquiry-section-title">COMPANY ACTIONS & OFFERS</span>
+        </div>
+        <div class="inquiry-section-grid">
+          <div class="inquiry-field"><div class="inquiry-field-label">PI</div><div class="inquiry-field-value">${(row['PI-C'] || '') + (row['PI-T'] ? ' / ' + row['PI-T'] : '') || '—'}</div></div>
+          <div class="inquiry-field"><div class="inquiry-field-label">Last Offer to Customer</div><div class="inquiry-field-value">${row['Actions Final sent Offer'] || '—'}</div></div>
+          <div class="inquiry-field"><div class="inquiry-field-label">Action Date</div><div class="inquiry-field-value">${formatDate(row['Date AF']) || '—'}</div></div>
+        </div>
+      </div>
+
+<div class="inquiry-section" style="${isOrdered ? 'display:block;' : 'display:none;'}">
+        <div class="inquiry-section-heading">
+          <span class="inquiry-section-number">04</span>
+          <span class="inquiry-section-title">POST-ORDER ACTIVITIES</span>
+        </div>
+        <div class="inquiry-section-grid">
+          <div class="inquiry-field"><div class="inquiry-field-label">Shipment</div><div class="inquiry-field-value">${formatOrderSent(row['The order was sent']) || '—'}</div></div>
+          <div class="inquiry-field"><div class="inquiry-field-label">Shipment Date</div><div class="inquiry-field-value">${formatDate(row['date sent']) || '—'}</div></div>
+          <div class="inquiry-field"><div class="inquiry-field-label">Invoice Date</div><div class="inquiry-field-value">${formatDate(row['sent invoice']) || '—'}</div></div>
+          <div class="inquiry-field"><div class="inquiry-field-label">Payment</div><div class="inquiry-field-value">${formatPayment(row['Payment Received']) || '0%'}</div></div>
+          <div class="inquiry-field"><div class="inquiry-field-label">Payment Date</div><div class="inquiry-field-value">${formatDate(row['Date Payment Received']) || '—'}</div></div>
+        </div>
+      </div>`;
     // === Inquiry Documents ===
     const escapeHtml = value =>
       String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -4122,17 +4782,19 @@ const App = (function () {
     const waitStatus = getWaitingStatus(row);
     let headerBadge = '';
     if (waitStatus) {
-      let color = '#2563eb'; // آبی برای Awaiting
-      if (waitStatus === 'Completed') color = '#16a34a'; // سبز
-      else if (waitStatus === 'Awaiting Payment') color = '#d97706'; // نارنجی
-      
+      let color = '#2563eb';
+      if (waitStatus === 'Completed') color = '#16a34a';
+      else if (waitStatus === 'Awaiting Payment') color = '#d97706';
+
       headerBadge = `<div style="font-size:1rem; font-weight:800; color:${color}; margin-top:6px; text-transform:uppercase; letter-spacing:0.05em;">${waitStatus}</div>`;
     }
-
+    const statusColor = String(row.Status || '').toLowerCase() === 'ordered' ? '#16a34a' : '#6b7280';
+    const poDateText = isOrdered && row['Date-Ordered'] ? `&nbsp;&nbsp; PO Date: ${formatDate(row['Date-Ordered'])}` : '';
+    const statusLine = `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:4px; font-size:0.85rem; font-weight:400; color:${statusColor}; margin-top:5px;">Status: ${statusText}${poDateText}</div>`;
     const titleHtml = `
       <div style="display:flex; flex-direction:column; line-height:1.2;">
         <div>INQ: ${row['Inquiry No']} <span style="font-weight:normal; color:#6b7280; font-size:0.9rem;">— ${row.Customer || 'Unknown'}</span></div>
-        ${headerBadge}
+        ${headerBadge}${statusLine}
       </div>
     `;
     
