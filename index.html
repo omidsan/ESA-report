@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <title>Sales Dashboard — Ervin Shimi Azma</title>
 <style>
-  :root { --bg: #f7f8fa; --surface: #ffffff; --border: #e5e7eb; --text: #1f2937; --text-muted: #6b7280; --primary: #2563eb; --primary-hover: #1d4ed8; --success: #16a34a; --warning: #d97706; --danger: #dc2626; --radius: 6px; --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; }
+  :root { --bg: #f7f8fa; --surface: #ffffff; --border: #e5e7eb; --text: #1f2937; --text-muted: #6b7280; --primary: #2563eb; --primary-hover: #1d4ed8; --success: #16a34a; --warning: #d97706; --danger: #dc2626; --radius: 6px; --font: Tahoma, 'Segoe UI', Arial, sans-serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.45; padding: 20px 16px; min-height: 100vh; }
   .container { max-width: 100%; margin: 0 auto; }
@@ -278,7 +278,7 @@
     margin: 12mm 9mm 15mm;
 
     @bottom-left {
-      content: "ESA | Sales Report";
+      content: "ESA";
       font-family: Arial, sans-serif;
       font-size: 8pt;
       color: #64748b;
@@ -440,10 +440,10 @@
     }
   }
     /* Final print refinements */
-    .esa-help-btn,
-    #help-btn,
-    #page-subtitle {
-      display: none !important;
+    @media print {
+      #page-subtitle {
+        display: none !important;
+      }
     }
 
     .esa-compact-header .page-title {
@@ -451,7 +451,7 @@
     }
 
     .esa-compact-header .page-title::after {
-      content: "Sales Report";
+      content: none;
       font-size: 14pt;
       font-weight: bold;
       color: #222;
@@ -759,6 +759,9 @@
 .advanced-filters-menu #order-date-group.hidden {
     display: none !important;
 }
+
+/* Help modal font fix */
+#help-modal, #help-modal * { font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important; }
 </style>
 
 
@@ -1742,21 +1745,67 @@
 
 /* Global search */
 .esa-main #f-global-search {
-    min-height: 46px;
-    border: 2px solid #93b7e5;
-    border-radius: 8px;
-    background: #ffffff;
-    font-size: 14px;
+    min-height: 50px;
+    border: 2px solid #5b91d1;
+    border-radius: 9px;
+    background: #f0f6ff;
+    font-size: 15px;
+    font-weight: 600;
+    padding-left: 14px;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.13);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.esa-main #f-global-search::placeholder {
+    color: #647b98;
+    opacity: 1;
     font-weight: 500;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.10);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .esa-main #f-global-search:focus {
     background: #ffffff;
     border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18), 0 3px 9px rgba(37, 99, 235, 0.12);
+    outline: none;
 }
 
+/* Global search refined with icon */
+#filter-card input#f-global-search {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 12px 0 39px !important;
+    border: 1px solid #b8cbe2 !important;
+    border-radius: 8px !important;
+    background-color: #f8fbff !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23647791' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: 13px center !important;
+    background-size: 16px 16px !important;
+    color: #263f5c !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.06) !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+
+#filter-card input#f-global-search::placeholder {
+    color: #8493a7 !important;
+    opacity: 1 !important;
+    font-weight: 400 !important;
+}
+
+#filter-card input#f-global-search:hover {
+    border-color: #8eacd0 !important;
+}
+
+#filter-card input#f-global-search:focus {
+    background-color: #ffffff !important;
+    border-color: #3978c6 !important;
+    box-shadow: 0 0 0 3px rgba(57, 120, 198, 0.13) !important;
+    outline: none !important;
+}
 /* Active filters area */
 .esa-main #active-filters,
 .esa-main #search-chip-wrap {
@@ -2324,6 +2373,24 @@
     line-height: 1.2;
 }
 /* ESA - Reduce Header Height Further */
+/* Unified header and filter cards */
+.esa-main > .esa-compact-header {
+    margin-bottom: 0 !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid #e5eaf0 !important;
+    box-shadow: none !important;
+}
+
+.esa-main > #filter-card {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+/* Test: remove gap between header and filters */
+.esa-main > .esa-compact-header {
+    margin-bottom: 0 !important;
+}
 
 .esa-compact-header {
     padding: 2px 7px !important;
@@ -3019,11 +3086,239 @@ body:has(#active-filters:empty):has(#search-chip-wrap:empty)
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-</style>
+
+/* ESA - Full Width Unified Layout */
+html,
+body {
+    width: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.container,
+.esa-app-shell {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+.esa-main {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.esa-main > .card {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e5eaf0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+.esa-main > .card:last-child {
+    border-bottom: 0 !important;
+}
+
+.esa-main .table-wrap {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ESA - Filter and Results Unified */
+.esa-main > #filter-card {
+    margin-bottom: 0 !important;
+    border-bottom: 1px solid #e5eaf0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.esa-main > .table-card {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+/* ESA - Navy Dashboard Header */
+.esa-main > .esa-compact-header {
+    background: #172b4d !important;
+    color: #ffffff !important;
+}
+.esa-main > .esa-compact-header .page-title,
+.esa-main > .esa-compact-header .page-subtitle,
+.esa-main > .esa-compact-header .tehran-clock {
+    color: #cbd5e1 !important;
+    color: #ffffff !important;
+}
+/* ESA - Softer subtitle text */
+.esa-main > .esa-compact-header .page-subtitle {
+    color: #d1d9e6 !important;
+}
+
+/* ESA - Search and Reset Alignment */
+.filters-row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+}
+
+.filters-row .filter-group-search {
+    flex: 1 1 auto !important;
+    min-width: 180px !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.filters-row .quick-actions {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* SUCCESS ANALYSIS - isolated styles */
+#success-analysis-page .sa-filters {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+    gap: 12px;
+    align-items: end;
+    padding: 16px;
+    margin: 0 0 24px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+#success-analysis-page .sa-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+#success-analysis-page .sa-date-note {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-top: -4px;
+}
+#success-analysis-page .sa-filter-group label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+#success-analysis-page .sa-filter-group input,
+#success-analysis-page .sa-filter-group select {
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 6px 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #1e293b;
+    font: inherit;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+#success-analysis-page #sa-filter-reset {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+#success-analysis-page #sa-filter-reset:hover {
+    background: #f1f5f9;
+}
+@media (max-width: 1000px) {
+    #success-analysis-page .sa-filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    #success-analysis-page .sa-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+#success-analysis-page .sa-section {
+    margin-top: 20px;
+}
+
+#success-analysis-page .sa-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 24px;
+}
+
+#success-analysis-page .sa-kpi-card.sa-kpi-won-orders { background: #f0fdf4; border-color: #bbf7d0; }
+#success-analysis-page .sa-kpi-card {
+    min-width: 0;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+}
+
+#success-analysis-page .sa-kpi-label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#success-analysis-page .sa-kpi-value {
+    color: #0f172a;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#success-analysis-page .sa-kpi-note {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 9px;
+}
+
+@media (max-width: 1000px) {
+    #success-analysis-page .sa-kpi-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    #success-analysis-page .sa-kpi-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #success-analysis-page .sa-kpi-card {
+        padding: 16px;
+    }
+}</style>
 
 
 
 </head>
+
 <body>
 
 <div id="login-overlay" style="position:fixed;inset:0;background:#f7f8fa;display:flex;align-items:center;justify-content:center;z-index:9999;">
@@ -3221,23 +3516,23 @@ body:has(#active-filters:empty):has(#search-chip-wrap:empty)
       <div id="print-filters-summary" class="esa-filter-summary"></div>
       <!-- KPI Row 1 (fixed) -->
       <div id="kpi-row-1" class="kpi-grid">
-        <div class="kpi-card" data-kpi="totalRecords" title="All rows matching current filters">
+        <div class="kpi-card" data-kpi="totalRecords" title="Click to clear all filters and show all records">
           <div class="kpi-value" id="kpi-total-records">0</div>
           <div class="kpi-label">Total Records</div>
         </div>
-        <div class="kpi-card" data-kpi="totalOrders" id="kpi-card-totalOrders" title="Rows with Status = Ordered">
+        <div class="kpi-card" data-kpi="totalOrders" id="kpi-card-totalOrders" title="Click to show all records with Status = Ordered">
           <div class="kpi-value" id="kpi-total-orders">0</div>
           <div class="kpi-label">Total Orders</div>
         </div>
-        <div class="kpi-card" data-kpi="completed" id="kpi-card-completed" title="Orders with 100% payment received">
+        <div class="kpi-card" data-kpi="completed" id="kpi-card-completed" title="Fully shipped, invoiced, and 100% paid orders">
           <div class="kpi-value" id="kpi-completed">0</div>
           <div class="kpi-label">Completed</div>
         </div>
-        <div class="kpi-card" data-kpi="open" id="kpi-card-open" title="Ordered but not fully paid yet">
+        <div class="kpi-card" data-kpi="open" id="kpi-card-open" title="Ordered but not fully shipped or not fully paid">
           <div class="kpi-value" id="kpi-open">0</div>
-          <div class="kpi-label">Open</div>
+          <div class="kpi-label">Open Orders</div>
         </div>
-        <div class="kpi-card" data-kpi="success" id="kpi-card-success" title="Orders won ÷ offers with commercial offer sent">
+        <div class="kpi-card" data-kpi="success" id="kpi-card-success" title="Orders won / inquiries with CO (Commercial Offer) sent">
           <div class="kpi-value" id="kpi-success">0.0%</div>
           <div class="kpi-label">Success %</div>
           <div class="kpi-sub">Offer win rate</div>
@@ -3342,7 +3637,7 @@ body:has(#active-filters:empty):has(#search-chip-wrap:empty)
       
       <!-- سمت راست: دکمه‌های تمام صفحه و بستن -->
       <div style="display:flex; gap:8px; align-items:center;">
-        <button id="expand-reports" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#6b7280; line-height:1; margin-right:4px;" title="Maximize / Restore">⛶</button>
+        <button id="expand-reports" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:#6b7280; line-height:1; margin-right:4px;" title="Maximize / Restore">â›¶</button>
         <button id="close-reports" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#6b7280; line-height:1;">&times;</button>
       </div>
     </div>
@@ -3373,7 +3668,7 @@ body:has(#active-filters:empty):has(#search-chip-wrap:empty)
           </details>
 
           <details style="margin-bottom:8px;">
-            <summary style="font-size:0.7rem; font-weight:700; color:#6b7280; text-transform:uppercase; cursor:pointer; outline:none; margin-bottom:4px;">▶ Commercial & Currency</summary>
+            <summary style="font-size:0.7rem; font-weight:700; color:#6b7280; text-transform:uppercase; cursor:pointer; outline:none; margin-bottom:4px;">â–¶ Commercial & Currency</summary>
             <div style="padding-left:4px; margin-top:4px;">
               <button class="report-btn" data-report="paymentSummary" style="width:100%; text-align:left; padding:6px 8px; border:none; background:transparent; color:#4b5563; border-radius:4px; margin-bottom:2px; font-size:0.75rem; font-weight:600; cursor:pointer;">Payment Summary</button>
               <button class="report-btn" data-report="customerSales" style="width:100%; text-align:left; padding:6px 8px; border:none; background:transparent; color:#4b5563; border-radius:4px; font-size:0.75rem; font-weight:600; cursor:pointer;">Customer Sales Summary</button>
@@ -3574,6 +3869,8 @@ const App = (function () {
     columnWidths: loadColumnWidths()
   };
 
+  let successAnalysisBaseRows = [];
+
   const dom = {
     subtitle: () => document.getElementById('page-subtitle'), filteredStats: () => document.getElementById('filtered-stats'),
     activeFilters: () => document.getElementById('active-filters'), searchChipWrap: () => document.getElementById('search-chip-wrap'),
@@ -3648,7 +3945,7 @@ const App = (function () {
       }
     });
 
-    dom.subtitle().textContent = `Total records: ${state.rows.length} · Last updated: ${new Date().toLocaleString('en-US')}`;
+    dom.subtitle().textContent = 'Total Records: ' + state.rows.length + ' | Last Updated: ' + new Date().toLocaleString('en-US') + ' | Version: v1.0.0 | Prepared by: Sales Department | Internal Use Only';
     populateDropdowns(); bindFilterEvents(); updateOrderDateVisibility(); applyFilters();
   }
 
@@ -3672,6 +3969,27 @@ const App = (function () {
     if (dom.filters.orderFrom()) dom.filters.orderFrom().addEventListener('change', (e) => { state.orderFrom = e.target.value; applyFilters(); });
     if (dom.filters.orderTo()) dom.filters.orderTo().addEventListener('change', (e) => { state.orderTo = e.target.value; applyFilters(); });
     document.querySelectorAll('.quick-btn').forEach(btn => btn.addEventListener('click', () => { state.quickPreset = btn.getAttribute('data-preset'); applyFilters(); }));
+    document.querySelectorAll('.kpi-card[data-kpi]').forEach(card => {
+      card.addEventListener('click', () => {
+        const kpi = card.getAttribute('data-kpi');
+        if (kpi === 'success') {
+          openSuccessAnalysis();
+          return;
+        }
+        if (kpi === 'totalRecords') {
+          resetFilters();
+        } else if (kpi === 'totalOrders') {
+          state.quickPreset = 'allOrders';
+          applyFilters();
+        } else if (kpi === 'completed') {
+          state.quickPreset = 'completedOrders';
+          applyFilters();
+        } else if (kpi === 'open') {
+          state.quickPreset = 'openOrders';
+          applyFilters();
+        }
+      });
+    });
     dom.filters.status().addEventListener('change', updateOrderDateVisibility);
     
     // Columns Button Logic
@@ -3832,9 +4150,6 @@ const App = (function () {
     return /\bcomplete\b/.test(orderSentText(row));
   }
 
-  function hasPartialShipment(row) {
-    return /\bpartial\b/.test(orderSentText(row));
-  }
 
   function hasInvoice(row) {
     return String(row['sent invoice'] ?? '').trim() !== '';
@@ -3846,7 +4161,7 @@ const App = (function () {
 
   function isOpenOrderRow(row) {
     return String(row.Status || '').trim().toLowerCase() === 'ordered'
-      && !isCompletedOrderRow(row)
+      && (!hasCompleteShipment(row) || paymentValue(row) < 1)
       && !isCanceledRow(row)
       && !isNoItemsRow(row);
   }
@@ -3858,29 +4173,6 @@ const App = (function () {
 
     const d = new Date(value);
     return isNaN(d.getTime()) ? null : d;
-  }
-
-  function isAwaitingInvoiceRow(row) {
-    if (isCanceledRow(row) || isNoItemsRow(row)) return false;
-
-    const complete = hasCompleteShipment(row);
-    const partial = hasPartialShipment(row);
-
-    if (!complete && !partial) return false;
-
-    if (!hasInvoice(row)) return true;
-
-    // Complete + invoice موجود = خارج از Awaiting Invoice
-    if (complete) return false;
-
-    // Partial + invoice موجود: تاریخ ارسال کالا و فاکتور مقایسه می‌شوند
-    const shipDate = parseOrderDate(row['date sent']);
-    const invoiceDate = parseOrderDate(row['sent invoice']);
-
-    // تاریخ خالی یا نامعتبر: داخل Awaiting Invoice
-    if (!shipDate || !invoiceDate) return true;
-
-    return shipDate > invoiceDate;
   }
 
   function isAwaitingShipmentRow(row) {
@@ -3940,6 +4232,9 @@ const App = (function () {
         const orderSent = orderSentText(r);
 
         switch (state.quickPreset) {
+          case 'allOrders':
+            if (status !== 'ordered') return false;
+            break;
           case 'openOrders':
             if (!isOpenOrderRow(r)) return false;
             break;
@@ -4025,7 +4320,7 @@ const App = (function () {
     const orderedWithC = new Set();
     rows.forEach(r => {
       const af = String(r['Actions Final sent Offer'] || '');
-      if (!af.includes('C') || af.includes('c')) return;
+      if (!/(^|[^A-Za-z])CO([^A-Za-z]|$)/i.test(af)) return;
       const key = (r.Customer || '') + '|' + (r['Inquiry No'] || '');
       offersWithC.add(key);
       if (String(r.Status || '').toLowerCase() === 'ordered') orderedWithC.add(key);
@@ -4180,7 +4475,7 @@ const App = (function () {
       const x = document.createElement('button'); x.innerHTML = '&times;'; x.onclick = () => { delete state.dateFilters[key]; applyFilters(); }; chip.appendChild(x); wrap.appendChild(chip);
     });
     if (state.quickPreset) {
-      const presetLabels = { openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Overdue Shipments', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
+      const presetLabels = { allOrders: 'Total Orders', openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Overdue Shipments', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
       const chip = document.createElement('span'); chip.className = 'filter-chip'; chip.style.cssText = 'background:#dbeafe;border-color:#93c5fd;color:#1e40af;';
       chip.innerHTML = `<span class="chip-key" style="color:#3b82f6;">Preset:</span> ${presetLabels[state.quickPreset] || state.quickPreset}`;
       const x = document.createElement('button'); x.innerHTML = '&times;'; x.onclick = () => { state.quickPreset = ''; applyFilters(); }; chip.appendChild(x); wrap.appendChild(chip);
@@ -4195,7 +4490,7 @@ const App = (function () {
     const rows = state.filteredRows; const total = rows.length; const ordered = rows.filter(r => String(r.Status || '').toLowerCase() === 'ordered').length;
     const uniqueWithC = new Set(); const uniqueOrderedWithC = new Set();
     rows.forEach(r => {
-      const hasC = String(r['Actions Final sent Offer'] || '').includes('C') && !String(r['Actions Final sent Offer'] || '').includes('c');
+      const hasC = /(^|[^A-Za-z])CO([^A-Za-z]|$)/i.test(String(r['Actions Final sent Offer'] || ''));
       if (!hasC) return;
       const key = (r.Customer || '') + '|' + (r['Inquiry No'] || '');
       uniqueWithC.add(key); if (String(r.Status || '').toLowerCase() === 'ordered') uniqueOrderedWithC.add(key);
@@ -4225,7 +4520,7 @@ const App = (function () {
       parts.push(`${dateLabels[key] || key}: ${r.from || '…'} → ${r.to || '…'}`);
     });
     if (state.quickPreset) {
-      const presetLabels = { openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Overdue Shipments', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
+      const presetLabels = { allOrders: 'Total Orders', openOrders: 'Open Orders', completedOrders: 'Completed Orders', overdueOrders: 'Overdue Shipments', awaitingShipment: 'Awaiting Shipment', awaitingInvoice: 'Awaiting Invoice', awaitingPayment: 'Awaiting Payment' };
       parts.push(`Quick Filter: ${presetLabels[state.quickPreset] || state.quickPreset}`);
     }
     const stats = `Total Records: <b>${state.filteredRows.length}</b>`;
@@ -4371,7 +4666,266 @@ const App = (function () {
     document.querySelectorAll('.quick-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-preset') === state.quickPreset));
     updateOrderDateVisibility();
   }
+  function populateSuccessAnalysisFilters() {
+    const fields = [
+      ['sa-filter-customer', 'Customer', 'All Customers'],
+      ['sa-filter-product', 'Product', 'All Products'],
+      ['sa-filter-status', 'Status', 'All Statuses']
+    ];
 
+    fields.forEach(([id, key, placeholder]) => {
+      const select = document.getElementById(id);
+      if (!select) return;
+      select.innerHTML = '';
+      const first = document.createElement('option');
+      first.value = '';
+      first.textContent = placeholder;
+      select.appendChild(first);
+
+      [...new Set(successAnalysisBaseRows.map(row => String(row[key] || '').trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b))
+        .forEach(value => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+        });
+    });
+  }
+
+  function parseSAFilterDate(value) {
+    if (!value || !String(value).trim()) return null;
+    const raw = String(value).trim();
+    const match = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    let date;
+
+    if (match) {
+      date = new Date(Number(match[3]), Number(match[1]) - 1, Number(match[2]));
+      if (date.getFullYear() !== Number(match[3]) ||
+          date.getMonth() !== Number(match[1]) - 1 ||
+          date.getDate() !== Number(match[2])) return null;
+    } else {
+      date = new Date(raw);
+    }
+
+    return isNaN(date.getTime())
+      ? null
+      : new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+
+  function applySuccessAnalysisFilters() {
+    const fromValue = document.getElementById('sa-filter-from')?.value || '';
+    const toValue = document.getElementById('sa-filter-to')?.value || '';
+    const customer = document.getElementById('sa-filter-customer')?.value || '';
+    const product = document.getElementById('sa-filter-product')?.value || '';
+    const dateType = 'Date-Ordered';
+
+    const fromDate = fromValue ? parseSAFilterDate(fromValue) : null;
+    const toDate = toValue ? parseSAFilterDate(toValue) : null;
+
+    const filteredRows = successAnalysisBaseRows.filter(row => {
+      if (customer && String(row.Customer || '').trim() !== customer) return false;
+      if (product && String(row.Product || '').trim() !== product) return false;
+
+      if (fromDate || toDate) {
+        const selectedDate = parseSAFilterDate(row[dateType]);
+        if (!selectedDate) return false;
+        if (fromDate && selectedDate < fromDate) return false;
+        if (toDate && selectedDate > toDate) return false;
+      }
+      return true;
+    });
+
+    const dateNote = document.getElementById('sa-date-note');
+    if (dateNote) dateNote.textContent = 'Date range is based on PO Date (Status date).';
+
+    renderSuccessAnalysisKPIs(filteredRows, dateType);
+    renderSuccessAnalysisCharts(filteredRows, dateType);
+  }
+
+  function bindSuccessAnalysisFilters() {
+    ['sa-filter-from', 'sa-filter-to', 'sa-filter-customer', 'sa-filter-product']
+      .forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.onchange = applySuccessAnalysisFilters;
+      });
+
+    const resetButton = document.getElementById('sa-filter-reset');
+    if (resetButton) {
+      resetButton.onclick = () => {
+        ['sa-filter-from', 'sa-filter-to', 'sa-filter-customer', 'sa-filter-product']
+          .forEach(id => {
+            const element = document.getElementById(id);
+            if (element) element.value = '';
+          });
+        applySuccessAnalysisFilters();
+      };
+    }
+  }
+  function renderSuccessAnalysisKPIs(sourceRows, dateType = 'Date-Ordered') {
+    const rows = Array.isArray(sourceRows) ? sourceRows : (Array.isArray(state.filteredRows) ? state.filteredRows : []);
+    const inquiries = new Map();
+    const coPattern = /(^|[^A-Za-z])CO([^A-Za-z]|$)/i;
+
+    function parseSADate(value) {
+      if (value === null || value === undefined || String(value).trim() === '') return null;
+
+      const raw = String(value).trim();
+      const m = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      let d;
+
+      if (m) {
+        d = new Date(Number(m[3]), Number(m[1]) - 1, Number(m[2]));
+        if (d.getFullYear() !== Number(m[3]) ||
+            d.getMonth() !== Number(m[1]) - 1 ||
+            d.getDate() !== Number(m[2])) return null;
+      } else {
+        d = new Date(raw);
+      }
+
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    rows.forEach(row => {
+      const customer = String(row.Customer || '').trim();
+      const inquiryNo = String(row['Inquiry No'] || '').trim();
+      const key = customer + '|' + inquiryNo;
+
+      if (!customer || !inquiryNo) return;
+
+      let item = inquiries.get(key);
+      if (!item) {
+        item = {
+          hasCO: false,
+          ordered: false,
+          inquiryDate: null,
+          offerDate: null,
+          orderDate: null,
+          analysisDate: null
+        };
+        inquiries.set(key, item);
+      }
+
+      const actions = String(row['Actions Final sent Offer'] || '');
+      if (coPattern.test(actions)) item.hasCO = true;
+
+      if (String(row.Status || '').trim().toLowerCase() === 'ordered') {
+        item.ordered = true;
+      }
+
+      const inquiryDate = parseSADate(row['Date Of Inquiry Customer']);
+      const offerDate = parseSADate(row['Date AF']);
+      const orderDate = parseSADate(row['Date-Ordered']);
+      const analysisDate = parseSADate(row[dateType]);
+
+      if (!item.inquiryDate && inquiryDate) item.inquiryDate = inquiryDate;
+      if (!item.offerDate && offerDate) item.offerDate = offerDate;
+      if (!item.orderDate && orderDate) item.orderDate = orderDate;
+      if (!item.analysisDate && analysisDate) item.analysisDate = analysisDate;
+    });
+
+    const allInquiries = Array.from(inquiries.values());
+    const coInquiries = allInquiries.filter(item => item.hasCO);
+    const orderedInquiries = allInquiries.filter(item => item.ordered);
+    const coWonOrders = coInquiries.filter(item => item.ordered).length;
+    const wonOrders = orderedInquiries.length;
+    const notWon = coInquiries.length - coWonOrders;
+
+    const inquiryToOfferDays = [];
+    const offerToOrderDays = [];
+
+    allInquiries.forEach(item => {
+      if (item.inquiryDate && item.offerDate) {
+        const days = (item.offerDate - item.inquiryDate) / 86400000;
+        if (days > 0) inquiryToOfferDays.push(days);
+      }
+
+      if (item.ordered && item.offerDate && item.orderDate) {
+        const days = (item.orderDate - item.offerDate) / 86400000;
+        if (days > 0) offerToOrderDays.push(days);
+      }
+    });
+
+    function average(values) {
+      if (!values.length) return '—';
+      return (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1);
+    }
+
+    const values = {
+      'sa-kpi-success-rate': coInquiries.length
+        ? ((wonOrders / coInquiries.length) * 100).toFixed(1) + '%'
+        : '0.0%',
+      'sa-kpi-total-co': coInquiries.length.toLocaleString('en-US'),
+      'sa-kpi-won-orders': wonOrders.toLocaleString('en-US'),
+      'sa-kpi-not-won': notWon.toLocaleString('en-US'),
+      'sa-kpi-inquiry-to-offer': average(inquiryToOfferDays),
+      'sa-kpi-offer-to-order': average(offerToOrderDays)
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    });
+  }
+  function openSuccessAnalysis() {
+    if (!document.getElementById('success-analysis-icon-styles')) {
+      const iconStyles = document.createElement('style');
+      iconStyles.id = 'success-analysis-icon-styles';
+      iconStyles.textContent = '#success-analysis-fullscreen:hover,#success-analysis-close:hover{background:#f1f5f9;border-color:#e2e8f0;color:#0f172a}#success-analysis-fullscreen:focus-visible,#success-analysis-close:focus-visible,#success-analysis-back:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}#success-analysis-back:hover{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}';
+      document.head.appendChild(iconStyles);
+    }
+    const page = document.getElementById('success-analysis-page');
+    const backButton = document.getElementById('success-analysis-back');
+    const closeButton = document.getElementById('success-analysis-close');
+    const fullscreenButton = document.getElementById('success-analysis-fullscreen');
+    const modal = page ? page.firstElementChild : null;
+    if (!page || !backButton || !closeButton || !fullscreenButton || !modal) return;
+    page.style.display = 'flex';
+    successAnalysisBaseRows = Array.isArray(state.filteredRows) ? [...state.filteredRows] : [];
+    populateSuccessAnalysisFilters();
+    bindSuccessAnalysisFilters();
+applySuccessAnalysisFilters();
+    const closeModal = () => {
+      page.style.display = 'none';
+      page.style.padding = '24px';
+      modal.style.width = 'min(1400px,100%)';
+      modal.style.height = '';
+      modal.style.maxHeight = 'calc(100vh - 48px)';
+      modal.style.borderRadius = '16px';
+      fullscreenButton.textContent = 'Full Screen';
+      fullscreenButton.dataset.fullscreen = 'false';
+    };
+
+    fullscreenButton.onclick = () => {
+      const enabled = fullscreenButton.dataset.fullscreen !== 'true';
+      if (enabled) {
+        page.style.padding = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100vh';
+        modal.style.maxHeight = '100vh';
+        modal.style.borderRadius = '0';
+        fullscreenButton.innerHTML = '<svg id="success-analysis-fullscreen-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M3 16h5v5M21 16h-5v5"/></svg>';
+        fullscreenButton.setAttribute('aria-label', 'Exit full screen');
+        fullscreenButton.title = 'Exit full screen';
+        fullscreenButton.dataset.fullscreen = 'true';
+      } else {
+        page.style.padding = '24px';
+        modal.style.width = 'min(1400px,100%)';
+        modal.style.height = '';
+        modal.style.maxHeight = 'calc(100vh - 48px)';
+        modal.style.borderRadius = '16px';
+        fullscreenButton.innerHTML = '<svg id="success-analysis-fullscreen-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+        fullscreenButton.setAttribute('aria-label', 'Enter full screen');
+        fullscreenButton.title = 'Enter full screen';
+        fullscreenButton.dataset.fullscreen = 'false';
+      }
+    };
+
+    fullscreenButton.dataset.fullscreen = 'false';
+    backButton.onclick = closeModal;
+    closeButton.onclick = closeModal;
+    page.onclick = (event) => { if (event.target === page) closeModal(); };
+  }
   function resetFilters() {
     Object.values(dom.filters).forEach(fn => { const el = fn(); if (el) { el.value = ''; if (el.tagName === 'SELECT') el.selectedIndex = 0; } });
     state.dateFilters = {}; state.quickPreset = ''; state.orderFrom = ''; state.orderTo = ''; state.sortKey = ''; state.sortAsc = true;
@@ -5623,7 +6177,7 @@ const Reports = (function() {
                 contentBox.style.right = '';
                 contentBox.style.flex = '1';
                 
-                btnExpand.textContent = '⛶'; 
+                btnExpand.textContent = 'â›¶'; 
                 btnExpand.title = 'Maximize';
             }
         });
@@ -5779,6 +6333,89 @@ const Reports = (function() {
     return { init };
 })();
 </script>
+
+<!-- Success Analysis Page -->
+<div id="success-analysis-page" style="display:none; position:fixed; inset:0; z-index:1100; background:rgba(15,23,42,.58); align-items:center; justify-content:center; padding:24px; box-sizing:border-box;">
+  <div style="width:min(1400px,100%); max-height:calc(100vh - 48px); overflow-y:auto; background:#fff; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,.25); padding:24px; box-sizing:border-box;">
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:24px; padding:16px 18px; background:linear-gradient(115deg,#eff6ff 0%,#f5f3ff 100%); border:1px solid #e0e7ff; border-radius:14px; box-shadow:0 2px 8px rgba(30,64,175,.04);">
+      <button id="success-analysis-back" type="button" aria-label="Back to Dashboard" title="Back to Dashboard" style="flex:0 0 38px; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; padding:0; border:1px solid #dbeafe; border-radius:10px; background:#fff; color:#475569; cursor:pointer; transition:background .18s ease, color .18s ease, border-color .18s ease;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div style="flex:1; min-width:0; padding-left:14px; border-left:1px solid #dbe3f3;">
+        <h2 style="margin:0 0 5px; color:#1e3a8a; font-size:20px; font-weight:700; line-height:1.3; letter-spacing:-.3px;">Success Analysis</h2>
+        <p style="margin:0; color:#64748b; font-size:12px; line-height:1.5;">Analyze sales conversion, order outcomes, and proposal performance.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; flex:0 0 auto;">
+        <button id="success-analysis-fullscreen" type="button" aria-label="Enter full screen" title="Enter full screen" style="width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; padding:0; border:1px solid transparent; border-radius:8px; background:transparent; color:#64748b; cursor:pointer; transition:background .18s ease, color .18s ease, border-color .18s ease;">
+          <svg id="success-analysis-fullscreen-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button id="success-analysis-close" type="button" aria-label="Close" title="Close" style="width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; padding:0; border:1px solid transparent; border-radius:8px; background:transparent; color:#64748b; cursor:pointer; transition:background .18s ease, color .18s ease, border-color .18s ease;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>    <div id="success-analysis-content">
+      <div id="success-analysis-kpis" class="sa-kpi-grid">
+  <div class="sa-kpi-card">
+    <div class="sa-kpi-label">Success Rate</div>
+    <div class="sa-kpi-value" id="sa-kpi-success-rate">—</div>
+    <div class="sa-kpi-note">Orders won / inquiries with CO (Commercial Offer) sent</div>
+  </div>
+  <div class="sa-kpi-card">
+    <div class="sa-kpi-label">Total CO Inquiries (Commercial Offer)</div>
+    <div class="sa-kpi-value" id="sa-kpi-total-co">—</div>
+    <div class="sa-kpi-note">Unique inquiries with CO (Commercial Offer) sent</div>
+  </div>
+  <div class="sa-kpi-card sa-kpi-won-orders">
+    <div class="sa-kpi-label">Won Orders</div>
+    <div class="sa-kpi-value" id="sa-kpi-won-orders">—</div>
+    <div class="sa-kpi-note">Unique inquiries with Status = Ordered</div>
+  </div>
+  <div class="sa-kpi-card">
+    <div class="sa-kpi-label">Lost / Not Won</div>
+    <div class="sa-kpi-value" id="sa-kpi-not-won">—</div>
+    <div class="sa-kpi-note">CO inquiries without Ordered status</div>
+  </div>
+  <div class="sa-kpi-card">
+    <div class="sa-kpi-label">Avg. Inquiry to Offer</div>
+    <div class="sa-kpi-value" id="sa-kpi-inquiry-to-offer">—</div>
+    <div class="sa-kpi-note">Days · positive intervals only</div>
+  </div>
+  <div class="sa-kpi-card">
+    <div class="sa-kpi-label">Avg. Offer to Order</div>
+    <div class="sa-kpi-value" id="sa-kpi-offer-to-order">—</div>
+    <div class="sa-kpi-note">Days · won orders only</div>
+  </div>
+</div>
+      <div id="success-analysis-filters" class="sa-filters">
+  <div class="sa-filter-group">
+    <label for="sa-filter-from">From Date</label>
+    <input type="date" id="sa-filter-from">
+  </div>
+  <div class="sa-filter-group">
+    <label for="sa-filter-to">To Date</label>
+    <input type="date" id="sa-filter-to">
+  </div>
+<div class="sa-date-note" id="sa-date-note">Date range is based on PO Date (Status date).</div>
+  <div class="sa-filter-group">
+    <label for="sa-filter-customer">Customer</label>
+    <select id="sa-filter-customer">
+      <option value="">All Customers</option>
+    </select>
+  </div>
+  <div class="sa-filter-group">
+    <label for="sa-filter-product">Product</label>
+    <select id="sa-filter-product">
+      <option value="">All Products</option>
+    </select>
+  </div>
+<button type="button" id="sa-filter-reset">Reset Filters</button>
+</div>
+      <div id="success-analysis-charts"></div>
+    </div>
+  </div>
+</div>
+
+
 
 <!-- اسکریپت رمزگشایی -->
 <script>
@@ -6035,8 +6672,8 @@ const Help = (function () {
       html: `
         <table style="width:100%; border-collapse:collapse;">
           <tr><th style="text-align:left; padding:6px; border-bottom:1px solid #e5e7eb;">Preset</th><th style="text-align:left; padding:6px; border-bottom:1px solid #e5e7eb;">Logic</th></tr>
-          <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Open Orders</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Status = Ordered AND Payment &lt; 100%.</td></tr>
-          <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Completed Orders</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Payment = 100%.</td></tr>
+          <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Open Orders</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Status = Ordered AND (Shipment not Complete OR Payment &lt; 100%).</td></tr>
+          <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Completed Orders</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Shipment = Complete AND Invoice sent AND Payment = 100%.</td></tr>
           <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Overdue Shipments</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Ordered &gt; 180 days ago AND not fully shipped.</td></tr>
           <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Awaiting Shipment</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Ordered AND shipment not Complete.</td></tr>
           <tr><td style="padding:6px; border-bottom:1px solid #f1f5f9;"><b>Awaiting Invoice</b></td><td style="padding:6px; border-bottom:1px solid #f1f5f9;">Shipped (Complete or Partial) AND invoice not sent.</td></tr>
@@ -6049,8 +6686,8 @@ const Help = (function () {
         <ul>
           <li><b>All Ordered</b> — every Status = Ordered row.</li>
           <li><b>Overdue Shipments</b> — Ordered &gt; 180 days, not shipped.</li>
-          <li><b>Completed Orders</b> — fully paid.</li>
-          <li><b>Open Orders</b> — Ordered &amp; unpaid.</li>
+          <li><b>Completed Orders</b> &mdash; fully shipped, invoiced, and 100% paid.</li>
+          <li><b>Open Orders</b> &mdash; Ordered and either not fully shipped or not fully paid.</li>
           <li><b>Awaiting Shipment / Invoice / Payment</b> — pipeline stages.</li>
           <li><b>Orders by Customer</b> — grouped by customer, broken down by product and currency. A <b>TOTAL</b> row stays pinned at the bottom.</li>
           <li><b>Orders by Product</b> — grouped by product (planned).</li>
@@ -6511,6 +7148,223 @@ async function closePreview() {
         }
     });
 })();
+
+function renderSuccessAnalysisCharts(sourceRows, dateType = 'Date-Ordered') {
+  const rows = Array.isArray(sourceRows) ? sourceRows : (Array.isArray(state.filteredRows) ? state.filteredRows : []);
+  const container = document.getElementById('success-analysis-charts');
+  if (!container) return;
+
+  if (!document.getElementById('sa-chart-styles')) {
+    const style = document.createElement('style');
+    style.id = 'sa-chart-styles';
+    style.textContent = `
+      #success-analysis-page .sa-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+      #success-analysis-page .sa-chart-card{min-width:0;background:#fff;border:1px solid #edf0f4;border-radius:9px;padding:14px 16px;box-shadow:none}
+      #success-analysis-page .sa-chart-title{font-size:14px;font-weight:650;color:#1e293b;margin:0 0 3px}
+      #success-analysis-page .sa-chart-subtitle{font-size:10px;color:#94a3b8;margin-bottom:12px}
+      #success-analysis-page .sa-chart-empty{padding:22px 8px;text-align:center;color:#94a3b8;font-size:12px}
+      #success-analysis-page .sa-month-list{display:flex;align-items:flex-end;gap:8px;height:155px;padding:6px 2px 0;border-bottom:1px solid #edf0f4;overflow-x:auto}
+      #success-analysis-page .sa-month-item{flex:1;min-width:30px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+      #success-analysis-page .sa-month-bars{height:125px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+      #success-analysis-page .sa-month-bar{width:9px;min-height:2px;border-radius:3px 3px 0 0;background:#bfdbfe;position:relative}
+      #success-analysis-page .sa-month-bar.won{background:#3b82f6}.sa-month-order-count{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;color:#2563eb;white-space:nowrap;line-height:12px}.sa-month-rate{font-size:11px;font-weight:650;color:#334155}
+      #success-analysis-page .sa-month-label{font-size:9px;color:#64748b;white-space:nowrap}
+      #success-analysis-page .sa-chart-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:#64748b}
+      #success-analysis-page .sa-legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+      #success-analysis-page .sa-perf-list{display:flex;flex-direction:column;gap:10px}
+      #success-analysis-page .sa-month-list,#success-analysis-page .sa-perf-list{height:155px;box-sizing:border-box}
+      #success-analysis-page .sa-perf-list{height:240px;justify-content:flex-start;gap:10px;overflow-y:auto;overflow-x:hidden;padding-right:6px}
+      #success-analysis-page .sa-perf-head{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin-bottom:4px}
+      #success-analysis-page .sa-perf-name{color:#334155;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      #success-analysis-page .sa-perf-value{color:#64748b;white-space:nowrap;font-variant-numeric:tabular-nums}
+      #success-analysis-page .sa-perf-track{height:6px;background:#f1f5f9;border-radius:8px;overflow:hidden}
+      #success-analysis-page .sa-perf-fill{height:100%;background:#60a5fa;border-radius:8px}
+      #success-analysis-page .sa-perf-foot{display:flex;justify-content:space-between;margin-top:4px;font-size:9px;color:#94a3b8}
+      #success-analysis-page .sa-conversion{display:flex;flex-direction:column;gap:12px;padding:4px 0}
+      #success-analysis-page .sa-conversion-row{display:grid;grid-template-columns:95px minmax(0,1fr) 58px;align-items:center;gap:9px}
+      #success-analysis-page .sa-conversion-label{font-size:11px;color:#475569;font-weight:550}
+      #success-analysis-page .sa-conversion-track{height:16px;background:#f1f5f9;border-radius:4px;overflow:hidden}
+      #success-analysis-page .sa-conversion-fill{height:100%;background:#bfdbfe;border-radius:4px}
+      #success-analysis-page .sa-conversion-fill.won{background:#3b82f6}
+      #success-analysis-page .sa-conversion-value{text-align:right;font-size:12px;font-weight:650;color:#334155;font-variant-numeric:tabular-nums}
+      #success-analysis-page .sa-conversion-rate{margin-top:14px;padding:10px 12px;background:#f8fafc;border:1px solid #edf0f4;border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+      #success-analysis-page .sa-conversion-rate span{font-size:11px;color:#64748b}
+      #success-analysis-page .sa-conversion-rate strong{font-size:20px;color:#2563eb}
+      @media(max-width:760px){#success-analysis-page .sa-chart-grid{grid-template-columns:1fr}#success-analysis-page .sa-chart-card{padding:13px}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[char]));
+
+  const parseDate = value => {
+    if (!value || !String(value).trim()) return null;
+    const raw = String(value).trim();
+    const match = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    let date;
+    if (match) {
+      date = new Date(Number(match[3]), Number(match[1]) - 1, Number(match[2]));
+      if (date.getFullYear() !== Number(match[3]) ||
+          date.getMonth() !== Number(match[1]) - 1 ||
+          date.getDate() !== Number(match[2])) return null;
+    } else {
+      date = new Date(raw);
+    }
+    return isNaN(date.getTime()) ? null : date;
+  };
+
+  const coPattern = /(^|[^A-Za-z])CO([^A-Za-z]|$)/i;
+  const inquiries = new Map();
+
+  rows.forEach(row => {
+    const customer = String(row.Customer || '').trim();
+    const inquiryNo = String(row['Inquiry No'] || '').trim();
+    if (!customer || !inquiryNo) return;
+
+    const key = customer + '|' + inquiryNo;
+    let item = inquiries.get(key);
+    if (!item) {
+      item = { customer, inquiryNo, product:'', hasCO:false, ordered:false, inquiryDate:null, analysisDate:null };
+      inquiries.set(key, item);
+    }
+
+    if (!item.product && String(row.Product || '').trim()) item.product = String(row.Product).trim();
+    if (coPattern.test(String(row['Actions Final sent Offer'] || ''))) item.hasCO = true;
+    if (String(row.Status || '').trim().toLowerCase() === 'ordered') item.ordered = true;
+    if (!item.inquiryDate) item.inquiryDate = parseDate(row['Date Of Inquiry Customer']);
+    if (!item.analysisDate) item.analysisDate = parseDate(row[dateType]);
+  });
+
+  const allInquiries = [...inquiries.values()];
+  const coInquiries = allInquiries.filter(item => item.hasCO);
+  const orderedInquiries = allInquiries.filter(item => item.ordered);
+  const wonCount = orderedInquiries.length;
+  const coWonCount = wonCount;
+  const successRate = coInquiries.length ? wonCount / coInquiries.length * 100 : 0;
+
+  const monthly = new Map();
+  const customers = new Map();
+  const products = new Map();
+
+  const addPerformance = (map, name, won) => {
+    if (!name) name = 'Unspecified';
+    if (!map.has(name)) map.set(name, { total:0, won:0 });
+    const item = map.get(name);
+    item.total++;
+    if (won) item.won++;
+  };
+
+  allInquiries.forEach(item => {
+    addPerformance(customers, item.customer, item.ordered);
+    addPerformance(products, item.product, item.ordered);
+
+    if (item.analysisDate) {
+      const key = item.analysisDate.getFullYear() + '-' + String(item.analysisDate.getMonth() + 1).padStart(2, '0');
+      if (!monthly.has(key)) monthly.set(key, { total:0, won:0 });
+      const bucket = monthly.get(key);
+      bucket.total++;
+      if (item.ordered) bucket.won++;
+    }
+  });
+
+  const formatNumber = value => Number(value).toLocaleString('en-US');
+  const performanceHTML = map => {
+    const entries = [...map.entries()]
+      .sort((a,b) => b[1].total - a[1].total || b[1].won - a[1].won)
+      .slice(0,8);
+    if (!entries.length) return '<div class="sa-chart-empty">No data available for the selected filters.</div>';
+    const max = Math.max(...entries.map(entry => entry[1].total), 1);
+    return '<div class="sa-perf-list">' + entries.map(([name, item]) => {
+      const rate = item.total ? item.won / item.total * 100 : 0;
+      return `<div>
+        <div class="sa-perf-head"><span class="sa-perf-name" title="${escapeHTML(name)}">${escapeHTML(name)}</span><span class="sa-perf-value">${formatNumber(item.won)} / ${formatNumber(item.total)}</span></div>
+        <div class="sa-perf-track"><div class="sa-perf-fill" style="width:${item.total / max * 100}%"></div></div>
+        <div class="sa-perf-foot"><span>${rate.toFixed(1)}% success rate</span><span>${formatNumber(item.total)} Inquiries</span></div>
+      </div>`;
+    }).join('') + '</div>';
+  };
+
+  const allMonths = [...monthly.entries()].sort((a,b) => a[0].localeCompare(b[0]));
+  const maxMonthRange = Math.max(allMonths.length, 1);
+  const previousMonthRange = Number(document.getElementById('sa-month-range')?.value || 12);
+  const selectedMonthRange = Math.min(Math.max(previousMonthRange, 1), maxMonthRange);
+
+  const renderMonthlyBars = count => {
+    const visibleMonths = allMonths.slice(-count);
+    if (!visibleMonths.length) return '<div class="sa-chart-empty">No dated CO inquiries available for the selected filters.</div>';
+
+    const maxOrders = Math.max(...visibleMonths.map(entry => entry[1].won), 1);
+    return '<div class="sa-month-list">' + visibleMonths.map(([key,item]) => {
+      const parts = key.split('-');
+      const label = new Date(Number(parts[0]), Number(parts[1]) - 1, 1)
+        .toLocaleDateString('en-US', { month:'short', year:'2-digit' });
+      const barHeight = Math.max(3, item.won / maxOrders * 145);
+      return `<div class="sa-month-item" title="${key}: ${item.won} Orders">
+        <div class="sa-month-bars">
+          <div class="sa-month-bar won" style="height:${barHeight}px"><span class="sa-month-order-count">${item.won}</span></div>
+        </div>
+        <div class="sa-month-label">${label}</div>
+      </div>`;
+    }).join('') + '</div>';
+  };
+
+  const monthlyHTML = `
+    <div class="sa-month-range-control">
+      <label for="sa-month-range">Displayed months</label>
+      <input type="range" id="sa-month-range" min="1" max="${maxMonthRange}" value="${selectedMonthRange}" step="1">
+      <strong id="sa-month-range-value">${selectedMonthRange} months</strong>
+    </div>
+    <div id="sa-month-chart-content">${renderMonthlyBars(selectedMonthRange)}</div>
+  `;  const conversionHTML = coInquiries.length
+    ? `<div class="sa-conversion">
+        <div class="sa-conversion-row"><div class="sa-conversion-label">CO Inquiries</div><div class="sa-conversion-track"><div class="sa-conversion-fill" style="width:100%"></div></div><div class="sa-conversion-value">${formatNumber(coInquiries.length)}</div></div>
+        <div class="sa-conversion-row"><div class="sa-conversion-label">Won Orders</div><div class="sa-conversion-track"><div class="sa-conversion-fill won" style="width:${successRate}%"></div></div><div class="sa-conversion-value">${formatNumber(wonCount)}</div></div>
+      </div>
+      <div class="sa-conversion-rate"><span>CO-to-Order Conversion Rate</span><strong>${successRate.toFixed(1)}%</strong></div>`
+    : '<div class="sa-chart-empty">No CO inquiries available for the selected filters.</div>';
+
+  container.innerHTML = `
+    <div class="sa-chart-grid">
+      <section class="sa-chart-card">
+        <h3 class="sa-chart-title">Monthly Orders</h3>
+        <div class="sa-chart-subtitle">Confirmed Orders by PO Date month</div>
+        ${monthlyHTML}
+      </section>
+      <section class="sa-chart-card">
+        <h3 class="sa-chart-title">Customer Performance</h3>
+        <div class="sa-chart-subtitle">Top 8 customers by CO (Commercial Offer) inquiry volume · Won / Total</div>
+        ${performanceHTML(customers)}
+      </section>
+      <section class="sa-chart-card">
+        <h3 class="sa-chart-title">Product Performance</h3>
+        <div class="sa-chart-subtitle">Top 8 products by CO (Commercial Offer) inquiry volume · Won / Total</div>
+        ${performanceHTML(products)}
+      </section>
+      <section class="sa-chart-card">
+        <h3 class="sa-chart-title">CO-to-Order Conversion</h3>
+        <div class="sa-chart-subtitle">Overall conversion from CO (Commercial Offer) to confirmed order</div>
+        ${conversionHTML}
+      </section>
+    </div>`;
+
+  const monthRangeInput = document.getElementById('sa-month-range');
+  const monthRangeValue = document.getElementById('sa-month-range-value');
+  const monthChartContent = document.getElementById('sa-month-chart-content');
+
+  if (monthRangeInput && monthRangeValue && monthChartContent) {
+    monthRangeInput.oninput = () => {
+      const count = Number(monthRangeInput.value);
+      monthRangeValue.textContent = count + (count === 1 ? ' month' : ' months');
+      monthChartContent.innerHTML = renderMonthlyBars(count);
+    };
+  }
+}
 </script>
 </body>
 </html>
+
+
+
+
