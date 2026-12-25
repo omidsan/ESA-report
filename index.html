@@ -43,12 +43,20 @@
   .filter-chip { display: inline-flex; align-items: center; gap: 4px; background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; border-radius: 10px; padding: 2px 8px; font-size: 0.7rem; font-weight: 500; }
   .filter-chip .chip-key { color: #6366f1; font-weight: 600; }
   .filter-chip button { background: none; border: none; color: #6366f1; cursor: pointer; font-size: 0.8rem; line-height: 1; padding: 0; }
+  .search-chip button {
+    background: none;
+    border: none;
+    color: #6366f1;
+    cursor: pointer;
+    font-size: .8rem;
+    line-height: 1;
+    padding: 0;
+    font-family: inherit;
+}
   .search-chip-wrap { display: flex; justify-content: center; padding: 4px 0 0; }
   .search-chip-wrap:empty { display: none; }
   .search-chip { display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 10px; padding: 3px 10px; font-size: 0.75rem; font-weight: 600; }
   .search-chip .chip-key { color: #3b82f6; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .filtered-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.75rem; color: var(--text-muted); padding: 6px 0 0; border-top: 1px dashed var(--border); margin-top: 6px; }
-  .filtered-stats b { color: var(--text); }
   .btn { padding: 6px 14px; border: none; border-radius: 4px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-secondary { background: #e5e7eb; color: var(--text); }
@@ -80,9 +88,7 @@
   .quick-actions .btn { padding: 4px 10px; font-size: 0.72rem; }
   .main-row { cursor: pointer; }
   .detail-row td { border-bottom: 1px solid var(--border); }
-  /* مرحله پایانی موفق (وقتی همه چیز تکمیل شده) */
-  .stepper-step.paid-done .stepper-icon { background: #16a34a; color: #fff; border: 2px solid #15803d; }
-  .stepper-step.paid-done .stepper-label { color: #15803d; font-weight: 800; }
+
   /* KPI Row 1 */
   /* KPI Rows */
   .kpi-grid {
@@ -133,36 +139,7 @@
     color: #9ca3af;
     margin-top: 0;
   }
-  .kpi-breakdown {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 8px;
-    margin-top: 6px;
-    padding-top: 6px;
-    border-top: 1px dashed #e5e7eb;
-    font-size: 0.68rem;
-    line-height: 1.2;
-  }
-  .kpi-breakdown:empty { display: none; }
-  .kpi-breakdown .bd-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 24px;
-  }
-  .kpi-breakdown .bd-label {
-    color: #6b7280;
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.6rem;
-    letter-spacing: 0.02em;
-  }
-  .kpi-breakdown .bd-value {
-    color: #1f2937;
-    font-weight: 700;
-    font-size: 0.8rem;
-    margin-top: 1px;
-  }
+
   @media print {
     .table-wrap { max-height: none; overflow: visible; }
     .detail-row { display: none !important; }
@@ -221,7 +198,6 @@
     #help-modal,
     #active-filters,
     #search-chip-wrap,
-    #filtered-stats,
     #header-actions,
     #shift-click-hint {      /* ← این خط جدید */
       display: none !important;
@@ -334,7 +310,6 @@
 
     /* Remove KPI cards and decorative containers */
     #kpi-row-1,
-    #kpi-row-open,
     #kpi-basis,
     .esa-results-kpis .kpi-card {
       display: none !important;
@@ -439,12 +414,6 @@
       box-shadow: none !important;
     }
   }
-    /* Final print refinements */
-    @media print {
-      #page-subtitle {
-        display: none !important;
-      }
-    }
 
     .esa-compact-header .page-title {
       font-size: 0 !important;
@@ -515,29 +484,6 @@
     text-decoration: underline;
   }
 
-  /* Stepper */
-  /* استایل پایه استپر */
-  .stepper-container { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 24px; position: relative; }
-  .stepper-step { display: flex; flex-direction: column; align-items: center; flex: 1; z-index: 2; text-align: center; }
-  .stepper-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; margin-bottom: 4px; }
-  .stepper-line { position: absolute; top: 12px; left: 8%; right: 8%; height: 2px; background: #e5e7eb; z-index: 1; }
-  .stepper-label { font-size: 0.65rem; font-weight: 600; }
-
-  /* مراحل طی‌شده: سبز */
-  .stepper-step.done .stepper-icon { background: #16a34a; color: #fff; }
-  .stepper-step.done .stepper-label { color: #16a34a; font-weight: 600; }
-
-  /* مرحله فعلی: مشکی (یا آبی تیره) */
-  .stepper-step.active .stepper-icon { background: #1f2937; color: #fff; }
-  .stepper-step.active .stepper-label { color: #1f2937; font-weight: 700; }
-
-  /* مراحل باقی‌مانده: خاکستری روشن */
-  .stepper-step.inactive .stepper-icon { background: #f3f4f6; color: #d1d5db; }
-  .stepper-step.inactive .stepper-label { color: #d1d5db; font-weight: 500; }
-
-  /* شکست خورده: قرمز */
-  .stepper-step.fail .stepper-icon { background: #dc2626; color: #fff; }
-  .stepper-step.fail .stepper-label { color: #dc2626; font-weight: bold; }
   .panel-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-top: 8px; }
   .panel-table th, .panel-table td { padding: 6px; border-bottom: 1px solid #e5e7eb; text-align: left; }
   .panel-table th { background: #f9fafb; color: #6b7280; font-size: 0.65rem; text-transform: uppercase; }
@@ -734,13 +680,11 @@
 }
 /* ESA - STEP 3 Compact KPI Layout */
 .esa-main #kpi-row-1,
-.esa-main #kpi-row-open,
 .esa-main #kpi-basis {
     margin-top: 8px;
 }
 
 .esa-main #kpi-row-1 .kpi-card,
-.esa-main #kpi-row-open .kpi-card,
 .esa-main #kpi-basis .kpi-card {
     padding: 12px 14px;
 }
@@ -762,6 +706,223 @@
 
 /* Help modal font fix */
 #help-modal, #help-modal * { font-family: 'Segoe UI', Tahoma, Arial, sans-serif !important; }
+/* === Advanced Filters: Custom Dropdowns === */
+.advanced-filters-menu .custom-filter-select {
+    position: relative;
+    width: 100%;
+    font-family: var(--font);
+}
+
+.advanced-filters-menu .custom-filter-select > select {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    left: 0;
+    bottom: 0;
+}
+
+.advanced-filters-menu .custom-select-trigger {
+    width: 100%;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    border: 1px solid #dce5f0;
+    border-radius: 5px;
+    background: #fff;
+    color: #334155;
+    font: 400 13px var(--font);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.advanced-filters-menu .custom-select-trigger:hover,
+.advanced-filters-menu .custom-select-trigger[aria-expanded="true"] {
+    border-color: #93b4e8;
+    box-shadow: 0 0 0 2px rgba(37,99,235,.08);
+}
+
+.advanced-filters-menu .custom-select-arrow {
+    color: #64748b;
+    font-size: 10px;
+    transition: transform .18s ease;
+}
+
+.advanced-filters-menu .custom-select-trigger[aria-expanded="true"] .custom-select-arrow {
+    transform: rotate(180deg);
+}
+
+.advanced-filters-menu .custom-select-options {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    max-height: 230px;
+    overflow-y: auto;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid #dce5f0;
+    border-radius: 5px;
+    box-shadow: 0 8px 22px rgba(15,23,42,.13);
+}
+
+.advanced-filters-menu .custom-filter-select.is-open .custom-select-options {
+    display: block;
+}
+
+.advanced-filters-menu .custom-select-option {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #475569;
+    font: 400 12px var(--font);
+    text-align: left;
+    cursor: pointer;
+    transition: background .16s ease, color .16s ease, font-size .16s ease;
+}
+
+.custom-select-search::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.advanced-filters-menu .custom-select-option:hover,
+.advanced-filters-menu .custom-select-option:focus-visible {
+    background: #bfdbfe;
+    color: #1e3a8a;
+    font-size: 13px;
+    font-weight: 700;
+    padding-left: 17px;
+    outline: none;
+    box-shadow: inset 4px 0 0 #2563eb;
+    transform: translateX(2px);
+}
+
+.advanced-filters-menu .custom-select-option.is-selected {
+    background: #eaf2ff;
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+.advanced-filters-menu .custom-select-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+.advanced-filters-menu .custom-select-options::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 6px;
+}
+/* === Advanced Filters: Dropdown Title Hover === */
+.advanced-filters-menu .custom-select-trigger:hover {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #60a5fa;
+    font-weight: 600;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .13);
+    transition: all .2s ease;
+}
+
+.advanced-filters-menu .custom-select-trigger:hover .custom-select-arrow {
+    color: #1d4ed8;
+}
+/* === Resizable Side Panel === */
+
+#side-panel {
+    min-width: 360px;
+    max-width: 100vw;
+    box-sizing: border-box;
+}
+
+#side-panel-resize {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 100%;
+    cursor: ew-resize;
+    z-index: 20;
+    background: transparent;
+}
+
+#side-panel-resize:hover {
+    background: rgba(59, 130, 246, 0.20);
+}
+
+#side-panel.panel-fullscreen {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-width: 100vw !important;
+}
+
+#side-panel.panel-fullscreen #side-panel-resize {
+    display: none;
+}
+
+/* === End Resizable Side Panel === */
+
+/* === Responsive Inquiry Side Panel Layout === */
+
+#panel-body:has(.inquiry-section) {
+    container-type: inline-size;
+}
+
+/* Default layout for narrow panels */
+#panel-body:has(.inquiry-section) .inquiry-section-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#panel-body:has(.inquiry-section) .inquiry-field {
+    min-width: 0;
+}
+
+/* Wider panel: place labels and values on one line */
+@container (min-width: 600px) {
+    #panel-body:has(.inquiry-section) .inquiry-section-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px 12px;
+    }
+
+    #panel-body:has(.inquiry-section) .inquiry-field {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    #panel-body:has(.inquiry-section) .inquiry-field-label {
+        flex: 0 0 auto;
+    }
+
+    #panel-body:has(.inquiry-section) .inquiry-field-value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Extra wide panel: more columns for grouped activities */
+@container (min-width: 850px) {
+    #panel-body:has(.inquiry-section) .inquiry-section-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px 14px;
+    }
+}
+
+/* POST-ORDER ACTIVITIES: use available width efficiently */
+@container (min-width: 1050px) {
+    #panel-body:has(.inquiry-section) .inquiry-section-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
 </style>
 
 
@@ -916,22 +1077,6 @@
     margin-top: 3px;
   }
 
-  .kpi-breakdown {
-    border-top: 1px solid #e8edf4;
-    margin-top: 11px;
-    padding-top: 9px;
-    gap: 8px 12px;
-  }
-
-  .kpi-breakdown .bd-label {
-    color: #8290a3;
-  }
-
-  .kpi-breakdown .bd-value {
-    color: #263f60;
-    font-weight: 800;
-  }
-
   /* ---------- FILTER PANEL ---------- */
   #filter-card {
     background: #fff;
@@ -1037,17 +1182,6 @@
     border: 1px solid #c8dcf5;
     border-radius: 8px;
     padding: 6px 12px;
-  }
-
-  .filtered-stats {
-    color: #728198;
-    border-top: 1px solid #e8edf4;
-    padding-top: 10px;
-    margin-top: 10px;
-  }
-
-  .filtered-stats b {
-    color: #24466f;
   }
 
   /* ---------- QUICK FILTERS ---------- */
@@ -1187,7 +1321,14 @@
     color: #2865ae;
     font-weight: 750;
   }
+  /* Status column typography */
+  #report-table td[class^="status-"] {
+      font-weight: 400 !important;
+  }
 
+  #report-table td.status-ordered {
+      font-weight: 750 !important;
+  }
   /* ---------- TABLE DATE FILTER ---------- */
   .date-filter-btn {
     border-radius: 5px;
@@ -1264,33 +1405,6 @@
 
   .link-clickable {
     color: #2865ae;
-  }
-
-  /* ---------- STEPPER ---------- */
-  .stepper-container {
-    margin: 22px 0 28px;
-  }
-
-  .stepper-icon {
-    width: 29px;
-    height: 29px;
-    box-shadow: 0 0 0 4px #fff;
-  }
-
-  .stepper-label {
-    font-size: .68rem;
-  }
-
-  .stepper-step.active .stepper-icon {
-    background: #2457a7;
-  }
-
-  .stepper-step.active .stepper-label {
-    color: #2457a7;
-  }
-
-  .stepper-step.paid-done .stepper-icon {
-    background: #13845b;
   }
 
   /* ---------- REPORT TABLE ---------- */
@@ -1618,7 +1732,6 @@
 ========================================= */
 
 .esa-main #kpi-row-1 .kpi-card,
-.esa-main #kpi-row-open .kpi-card,
 .esa-main #kpi-basis .kpi-card {
     position: relative;
     overflow: hidden;
@@ -1686,8 +1799,7 @@
 }
 
 /* Supporting text */
-.esa-main .kpi-sub,
-.esa-main .kpi-breakdown {
+.esa-main .kpi-sub {
     color: #64748b;
 }
 
@@ -1974,7 +2086,6 @@
     }
 
     .esa-main #kpi-row-1,
-    .esa-main #kpi-row-open,
     .esa-main #kpi-basis {
         gap: 12px;
     }
@@ -1997,13 +2108,11 @@
     }
 
     .esa-main #kpi-row-1,
-    .esa-main #kpi-row-open,
     .esa-main #kpi-basis {
         gap: 9px;
     }
 
     .esa-main #kpi-row-1 .kpi-card,
-    .esa-main #kpi-row-open .kpi-card,
     .esa-main #kpi-basis .kpi-card {
         min-width: 0;
         padding: 12px;
@@ -2069,10 +2178,6 @@
     gap: 0;
     padding: 0;
     margin: 0;
-}
-
-.esa-sidebar {
-    display: none !important;
 }
 
 .esa-main {
@@ -2178,8 +2283,7 @@
     margin-top: 2px;
 }
 
-.esa-results-kpis .kpi-sub,
-.esa-results-kpis .kpi-breakdown {
+.esa-results-kpis .kpi-sub {
     font-size: 9px;
     line-height: 1.2;
     margin-top: 2px;
@@ -3313,8 +3417,360 @@ body {
     #success-analysis-page .sa-kpi-card {
         padding: 16px;
     }
-}</style>
+ }
+/* === Floating Table Back To Top === */
+.table-scroll-container {
+    position: relative;
+}
 
+.table-back-to-top {
+    position: absolute !important;
+    right: 22px !important;
+    bottom: 22px !important;
+    z-index: 100 !important;
+
+    width: 76px !important;
+    height: 76px !important;
+    padding: 0 !important;
+
+    border: 1px solid rgba(190, 215, 238, 0.40) !important;
+    border-radius: 0 !important;
+    background: rgba(235, 245, 253, 0.50) !important;
+
+    color: rgba(110, 165, 210, 0.60) !important;
+    opacity: 1 !important;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: none !important;
+    transition: transform .2s ease, color .2s ease;
+}
+
+/* Hide the old SVG */
+.table-back-to-top svg {
+    display: none !important;
+}
+
+/* Wide arrow head */
+.table-back-to-top::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+    border-left: 27px solid transparent;
+    border-right: 27px solid transparent;
+    border-bottom: 29px solid currentColor;
+}
+
+/* Thick arrow shaft */
+.table-back-to-top::after {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 19px;
+    height: 39px;
+    background: currentColor;
+}
+
+.table-back-to-top:hover {
+    color: rgba(110, 165, 210, 0.45) !important;
+    opacity: 1;
+    transform: translateY(-4px);
+}
+
+.table-back-to-top[hidden] {
+    display: none !important;
+}
+</style>
+
+<style id="esa-side-panel-responsive-fix">
+/* Side panel responsive layout - final override */
+
+#panel-body:has(.inquiry-section) {
+    container-type: inline-size;
+}
+
+/* Wider panel: labels and values on one line */
+@container (min-width: 600px) {
+    #panel-body:has(.inquiry-section) .inquiry-section-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px 14px;
+    }
+
+    #panel-body:has(.inquiry-section) .inquiry-field {
+        flex-direction: row;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    #panel-body:has(.inquiry-section) .inquiry-field-label {
+        flex: 0 0 auto;
+    }
+
+    #panel-body:has(.inquiry-section) .inquiry-field-value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Extra wide panel */
+@container (min-width: 850px) {
+    #panel-body:has(.inquiry-section) .inquiry-section-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px 14px;
+    }
+}
+</style>
+<style id="esa-settings-styles">
+  #dashboard-settings-entry {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 4px;
+    padding-left: 4px;
+  }
+
+  #dashboard-settings-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color .18s ease, transform .18s ease;
+  }
+
+  #dashboard-settings-btn:hover {
+    color: #334155;
+    transform: rotate(25deg);
+  }
+
+  #dashboard-settings-panel {
+    position: fixed;
+    left: 18px;
+    bottom: 58px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, .16);
+    z-index: 1200;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px) scale(.98);
+    transform-origin: bottom left;
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+  }
+
+  #dashboard-settings-panel.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .settings-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 16px;
+    border-bottom: 1px solid #eef2f7;
+    background: #fbfcfe;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .settings-panel-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .settings-panel-subtitle {
+    margin-top: 2px;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+
+  #settings-panel-close {
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .15s ease, transform .15s ease;
+  }
+
+  #settings-panel-close:hover {
+    color: #334155;
+    transform: rotate(90deg);
+  }
+
+  .settings-section {
+    padding: 14px 14px 8px;
+  }
+
+  .settings-section-title {
+    margin-bottom: 9px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  .settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 10px;
+    border: 1px solid #edf1f5;
+    border-radius: 8px;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+
+  .settings-item:hover {
+    background: #f8fafc;
+    border-color: #dbe4ef;
+    transform: translateX(2px);
+  }
+
+  .settings-item-title {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .settings-item-description {
+    margin-top: 4px;
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .settings-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .settings-value {
+    color: #64748b;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .settings-reset-btn {
+    padding: 5px 9px;
+    border: 1px solid #dbe3ed;
+    border-radius: 5px;
+    background: #fff;
+    color: #475569;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all .16s ease;
+  }
+
+  .settings-reset-btn:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+  }
+
+  #report-table tbody tr.main-row > td {
+    height: var(--esa-row-height, auto);
+    padding-top: var(--esa-row-vpadding, 8px);
+    padding-bottom: var(--esa-row-vpadding, 8px);
+  }
+
+  @media print {
+    #dashboard-settings-entry,
+    #dashboard-settings-panel {
+      display: none !important;
+    }
+  }
+
+  .settings-number-control {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    border: 1px solid #dbe3ed;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .settings-step-btn {
+    width: 25px;
+    height: 28px;
+    border: 0;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+
+  .settings-step-btn:hover {
+    background: #eaf1fb;
+    color: #1d4ed8;
+  }
+
+  #settings-row-height-value {
+    width: 43px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: #fff;
+    color: #334155;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+
+  #settings-row-height-value::-webkit-inner-spin-button,
+  #settings-row-height-value::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .settings-help-item {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .settings-help-item:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+  }
+
+  .settings-help-item:active {
+    transform: scale(.99);
+  }
+
+</style>
 
 
 </head>
@@ -3351,36 +3807,23 @@ body {
   <main class="esa-main">
     <div class="card esa-compact-header" style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 16px; margin-bottom:10px;">
       <div style="flex:1; min-width:0;">
-        <div class="page-title">Sales Dashboard</div>
-        <div class="page-subtitle" id="page-subtitle">Loading data…</div>
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+          <div class="page-title" style="font-size:1.1rem;line-height:1.00;margin-bottom:1px;">Sales Dashboard</div>
+          <div style="font-size:0.82rem;font-weight:700;color:#2563eb;line-height:1.05;">Ervin Shimi Azma (ESA)</div>
+        </div>
+        <div style="font-size:0.68rem;color:#64748b;line-height:1.05;margin-top:2px;">Sales &amp; Order Management Overview</div>
+        <div class="page-subtitle" id="page-subtitle" style="font-size:0.62rem;line-height:1.15;margin-top:3px;">Loading data…</div>
       </div>
-      <button type="button" class="esa-icon-btn esa-help-btn"
-        id="help-btn" title="Help" aria-label="Help">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-           <circle cx="12" cy="12" r="9"/>
-           <path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.8c-1.1 1-1.9 1.3-1.9 3"/>
-           <path d="M12 17.5h.01"/>
-        </svg>
-      </button>
       <div id="header-actions" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
         <div class="tehran-clock">
           <div class="tehran-clock-time" id="tehran-clock-time">--:--:--</div>
           <div class="tehran-clock-gregorian" id="tehran-clock-gregorian">Loading...</div>
           <div class="tehran-clock-jalali" id="tehran-clock-jalali">در حال بارگذاری...</div>
         </div>
-
-        
-
-
       </div>
     </div>
-
-
-
     <div class="card no-print" id="filter-card" style="margin-bottom:10px;">
-
         <div class="filters-row">
-
             <div class="quick-dropdown">
                 <button type="button" class="quick-title" id="quick-filters-toggle"
                         aria-expanded="false"
@@ -3395,6 +3838,7 @@ body {
                 </button>
 
                 <div class="quick-dropdown-menu" id="quick-filters-menu">
+                    <button class="quick-btn" data-preset="allOrders" title="All records with Status = Ordered">All Orders</button>
                     <button class="quick-btn" data-preset="openOrders" title="Ordered & not fully paid">Open Orders</button>
                     <button class="quick-btn" data-preset="completedOrders" title="100% payment received">Completed Orders</button>
                     <button class="quick-btn" data-preset="overdueOrders" title="Ordered > 180 days ago & not fully shipped">Overdue Shipments</button>
@@ -3432,9 +3876,9 @@ body {
                     </div>
                     <div class="filter-group">
                         <select id="f-payment-type">
-                            <option value="">All Types</option>
-                            <option value="domestic">Domestic</option>
-                            <option value="foreign">Foreign (Out)</option>
+                            <option value="">All Accounts</option>
+                            <option value="domestic">Domestic Accounts</option>
+                            <option value="foreign">Foreign Accounts</option>
                         </select>
                     </div>
                     <div class="filter-group">
@@ -3485,30 +3929,6 @@ body {
 
   <!-- KPI Cards inside Results Card -->
   <div class="esa-results-kpis">
-
-    <!-- KPI Row for Open Orders (hidden by default) -->
-    <div id="kpi-row-open" class="kpi-grid" style="display:none; grid-template-columns: repeat(4, 1fr);">
-      <div class="kpi-card" data-kpi="openTotal" title="Ordered & not fully paid">
-        <div class="kpi-value" id="kpi-open-total">0</div>
-        <div class="kpi-label">Open Orders</div>
-        <div class="kpi-breakdown" id="kpi-bd-openTotal"></div>
-      </div>
-      <div class="kpi-card" data-kpi="awaitingShip" title="Open & not shipped yet">
-        <div class="kpi-value" id="kpi-open-awaiting-ship">0</div>
-        <div class="kpi-label">Awaiting Shipment</div>
-        <div class="kpi-breakdown" id="kpi-bd-awaitingShip"></div>
-      </div>
-      <div class="kpi-card" data-kpi="awaitingInv" title="Open & shipped but not invoiced">
-        <div class="kpi-value" id="kpi-open-awaiting-inv">0</div>
-        <div class="kpi-label">Awaiting Invoice</div>
-        <div class="kpi-breakdown" id="kpi-bd-awaitingInv"></div>
-      </div>
-      <div class="kpi-card" data-kpi="awaitingPay" title="Open & invoiced but not fully paid">
-        <div class="kpi-value" id="kpi-open-awaiting-pay">0</div>
-        <div class="kpi-label">Awaiting Payment</div>
-        <div class="kpi-breakdown" id="kpi-bd-awaitingPay"></div>
-      </div>
-    </div>
 
     <div id="kpi-basis" style="font-size:0.65rem; color:#9ca3af; margin:2px 0 5px 2px;">Basis: PO Date</div>
   <!-- Filter Summary and Actions -->
@@ -3581,39 +4001,68 @@ body {
   <!-- Compact Analytics and Print Actions -->
 
   <!-- Compact Table Actions -->
- 
-  <div class="table-wrap">
-    <table id="report-table">
-      <colgroup>
-        <col style="width: 48px;">
-        <col style="width: 14%;">
-        <col style="width: 8%;">
-        <col style="width: 8%;">
-        <col style="width: 8%;">
-        <col style="width: 8%;">
-        <col style="width: 10%;">
-        <col style="width: 8%;">
-        <col style="width: 8%;">
-        <col style="width: 7%;">
-        <col style="width: 5%;">
-        <col style="width: 6%;">
-        <col style="width: 8%;">
-        <col style="width: 7%;">
-        <col style="width: 6%;">
-        <col style="width: 6%;">
-        <col style="width: 7%;">
-      </colgroup>
-      <thead></thead>
-      <tbody></tbody>
-    </table>
+    <div class="table-scroll-container">
+      <div class="table-wrap">
+        <table id="report-table">
+          <colgroup>
+            <col style="width: 48px;">
+            <col style="width: 14%;">
+            <col style="width: 8%;">
+            <col style="width: 8%;">
+            <col style="width: 8%;">
+            <col style="width: 8%;">
+            <col style="width: 10%;">
+            <col style="width: 8%;">
+            <col style="width: 8%;">
+            <col style="width: 7%;">
+            <col style="width: 5%;">
+            <col style="width: 6%;">
+            <col style="width: 8%;">
+            <col style="width: 7%;">
+            <col style="width: 6%;">
+            <col style="width: 6%;">
+            <col style="width: 7%;">
+          </colgroup>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    <button type="button" id="table-back-to-top" class="table-back-to-top" title="Back to top" aria-label="Back to top" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
   </div>
 
   <div id="shift-click-hint" style="font-size:0.72rem; color:#6b7280; margin-top:8px; padding:6px 4px; border-top:1px dashed #e5e7eb;">
-    💡 Tip: <b>Shift + Click</b> on a customer name to filter the table by that customer. A simple click opens the customer panel.
+    💡 Tip: <b>Ctrl + Click</b> on a cell to filter the table by that value.
   </div>
 
-</div>
+  <div id="dashboard-settings-entry">
+    <button type="button" id="dashboard-settings-btn"
+      title="Settings" aria-label="Settings"
+      aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+        stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 1.7-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.4v-.2a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.7-1.7.06-.06A1.7 1.7 0 0 0 8.4 15a1.7 1.7 0 0 0-1.56-1.03H6v-2.4h.84A1.7 1.7 0 0 0 8.4 10a1.7 1.7 0 0 0-.34-1.88L8 8.06l1.7-1.7.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 12.67 5.2V5h2.4v.2a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.7 1.7-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03h.2v2.4h-.2A1.7 1.7 0 0 0 19.4 15z"/>
+      </svg>
+    </button>
+  </div>
 
+  <div id="dashboard-settings-panel" role="dialog"
+    aria-label="Dashboard Settings" aria-hidden="true">
+    <div class="settings-panel-header">
+      <div>
+        <div class="settings-panel-title">Settings</div>
+        <div class="settings-panel-subtitle">Dashboard preferences</div>
+      </div>
+      <button type="button" id="settings-panel-close" aria-label="Close settings">&times;</button>
+    </div>
+    <div id="settings-panel-content"></div>
+  </div>
+</div>
 </main>
 </div>
 
@@ -3625,7 +4074,7 @@ body {
   <div id="reports-modal-box" style="background:#fff; border-radius:8px; width:90%; max-width:1100px; height:85vh; display:flex; flex-direction:column; box-shadow:0 10px 25px rgba(0,0,0,0.2); transition: all 0.2s ease;">
     
     <!-- Header -->
-    <div style="padding:10px 16px; border-bottom:1px solid #e5e7eb; display:flex; justify-content:space-between; align-items:center; background:#f9fafb; border-radius:8px 8px 0 0;">
+    <div style="padding:6px 16px; border-bottom:1px solid #e5e7eb; display:flex; justify-content:space-between; align-items:center; background:#f9fafb; border-radius:8px 8px 0 0;">
       
       <!-- سمت چپ: دکمه بازگشت و عنوان -->
       <div style="display:flex; align-items:center; gap:12px;">
@@ -3780,12 +4229,37 @@ body {
 </div>
 <!-- Side Panel Overlay -->
 <div id="side-panel-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.3); z-index:2000;"></div>
+
 <div id="side-panel" style="position:fixed; top:0; right:-450px; width:450px; height:100vh; background:#fff; box-shadow:-4px 0 15px rgba(0,0,0,0.1); z-index:2001; transition:right 0.3s ease; display:flex; flex-direction:column;">
-  <div style="padding:14px 16px; border-bottom:1px solid #e5e7eb; display:flex; justify-content:space-between; align-items:center; background:#f9fafb;">
-    <div id="panel-title" style="font-weight:700; font-size:1.1rem; color:#1f2937;">Profile</div>
-    <button id="close-panel" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#6b7280;">&times;</button>
-  </div>
-  <div id="panel-body" style="padding:16px; overflow-y:auto; flex:1; font-size:0.85rem; color:#374151;"></div>
+
+    <!-- Resize Handle -->
+    <div id="side-panel-resize" title="Drag to resize"></div>
+
+    <!-- Panel Header -->
+    <div style="padding:14px 16px; border-bottom:1px solid #e5e7eb; display:flex; justify-content:space-between; align-items:center; background:#f9fafb;">
+
+        <div id="panel-title" style="font-weight:700; font-size:1.1rem; color:#1f2937;">Profile</div>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+
+            <button id="panel-fullscreen"
+                type="button"
+                title="Toggle Full Screen"
+                style="background:none; border:none; font-size:1.35rem; cursor:pointer; color:#64748b;">
+                ⛶
+            </button>
+
+            <button id="close-panel"
+                type="button"
+                style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:#6b7280;">
+                &times;
+            </button>
+
+        </div>
+    </div>
+
+    <div id="panel-body" style="padding:16px; overflow-y:auto; flex:1; font-size:0.85rem; color:#374151;"></div>
+
 </div>
 <!-- اسکریپت اصلی برنامه -->
 <script>
@@ -3795,6 +4269,7 @@ const App = (function () {
     { key: 'Product', label: 'Product' }, { key: 'Inquiry No', label: 'Inquiry No' },
     { key: 'Brand', label: 'Brand' }, { key: 'Date Of Inquiry Customer', label: 'INQ Date' },
     { key: 'PI', label: 'PI' }, { key: 'Status', label: 'Status' },
+    { key: 'Order Progress', label: 'Order Progress' },
     { key: 'Date-Ordered', label: 'Status Date' }, { key: 'Price', label: 'AMOUNT' },
     { key: 'Price Unit', label: 'Currency' }, { key: 'Terms of Delivery', label: 'Term' },
     { key: 'The order was sent', label: 'Shipment Status' }, { key: 'date sent', label: 'Last Ship Date' },
@@ -3864,6 +4339,7 @@ const App = (function () {
     quickPreset: '', 
     orderFrom: '', 
     orderTo: '',
+    cellFilters: new Map(),
     hiddenColumns: loadHidden(),
     columnOrder: loadColumnOrder(),
     columnWidths: loadColumnWidths()
@@ -3872,7 +4348,7 @@ const App = (function () {
   let successAnalysisBaseRows = [];
 
   const dom = {
-    subtitle: () => document.getElementById('page-subtitle'), filteredStats: () => document.getElementById('filtered-stats'),
+    subtitle: () => document.getElementById('page-subtitle'), 
     activeFilters: () => document.getElementById('active-filters'), searchChipWrap: () => document.getElementById('search-chip-wrap'),
     tableHead: () => document.querySelector('#report-table thead'), tableBody: () => document.querySelector('#report-table tbody'),
     filters: {
@@ -3896,7 +4372,25 @@ const App = (function () {
   function uniqueSorted(rows, key) { return [...new Set(rows.map(r => r[key]).filter(Boolean))].sort(); }
   function getCleanCurrency(currency) { return currency ? currency.replace(' (Out)', '').trim() : ''; }
   function isForeignCurrency(currency) { return currency && currency.includes('(Out)'); }
+  // === Table Back to Top ===
+  function initTableBackToTop() {
+      const tableWrap = document.querySelector('.table-scroll-container .table-wrap');
+      const button = document.getElementById('table-back-to-top');
 
+      if (!tableWrap || !button) return;
+
+      tableWrap.addEventListener('scroll', () => {
+          button.hidden = tableWrap.scrollTop < 120;
+      });
+
+      button.addEventListener('click', () => {
+          tableWrap.scrollTo({
+              top: 0,
+              behavior: 'smooth'
+          });
+      });
+  }
+  // === End Table Back to Top ===
   function init() {
     if (!window.allRows) { dom.subtitle().textContent = 'Error: Data not loaded.'; return; }
     
@@ -3946,8 +4440,193 @@ const App = (function () {
     });
 
     dom.subtitle().textContent = 'Total Records: ' + state.rows.length + ' | Last Updated: ' + new Date().toLocaleString('en-US') + ' | Version: v1.0.0 | Prepared by: Sales Department | Internal Use Only';
-    populateDropdowns(); bindFilterEvents(); updateOrderDateVisibility(); applyFilters();
+    populateDropdowns();
+    initTableBackToTop();
+    initCustomFilterDropdowns();
+    bindFilterEvents();
+    updateOrderDateVisibility();
+    applyFilters();
   }
+
+  // === Advanced Filters: Custom Dropdowns ===
+  function initCustomFilterDropdowns() {
+    const ids = [
+      'f-customer',
+      'f-product',
+      'f-status',
+      'f-currency',
+      'f-payment-type',
+      'f-terms'
+    ];
+
+    ids.forEach((id, index) => {
+      const select = document.getElementById(id);
+      if (!select || select.dataset.customized === 'true') return;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'custom-filter-select';
+
+      select.parentNode.insertBefore(wrapper, select);
+      wrapper.appendChild(select);
+      select.dataset.customized = 'true';
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'custom-select-trigger';
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+
+      const label = document.createElement('span');
+      const arrow = document.createElement('span');
+      arrow.className = 'custom-select-arrow';
+      arrow.textContent = '▾';
+
+      trigger.append(label, arrow);
+
+      const optionsBox = document.createElement('div');
+      optionsBox.className = 'custom-select-options';
+      optionsBox.id = `custom-options-${id}`;
+      optionsBox.setAttribute('role', 'listbox');
+      trigger.setAttribute('aria-controls', optionsBox.id);
+
+      wrapper.append(trigger, optionsBox);
+
+      function syncSelection() {
+        const selected = select.options[select.selectedIndex];
+        label.textContent = selected ? selected.textContent : '';
+        optionsBox.querySelectorAll('.custom-select-option').forEach(btn => {
+          const isSelected = btn.dataset.value === select.value;
+          btn.classList.toggle('is-selected', isSelected);
+          btn.setAttribute('aria-selected', String(isSelected));
+        });
+      }
+      select._syncCustomDropdown = syncSelection;
+      function closeMenu() {
+        wrapper.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      function buildOptions() {
+        optionsBox.replaceChildren();
+
+        if (id === 'f-customer') {
+          const searchInput = document.createElement('input');
+          searchInput.type = 'search';
+          searchInput.placeholder = 'Search customer...';
+          searchInput.className = 'custom-select-search';
+          searchInput.style.cssText =
+            'display:block;width:100%;box-sizing:border-box;padding:9px 10px;margin-bottom:5px;border:1px solid #dce5f0;border-radius:4px;font:400 12px var(--font);outline:none;';
+
+          searchInput.addEventListener('input', () => {
+            const query = searchInput.value.trim().toLowerCase();
+
+            optionsBox.querySelectorAll('.custom-select-option').forEach(item => {
+              item.style.display = item.textContent.toLowerCase().includes(query) ? 'block' : 'none';
+            });
+          });
+
+          optionsBox.appendChild(searchInput);
+        }
+
+        Array.from(select.options).forEach(option => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'custom-select-option';
+          item.textContent = option.textContent;
+          item.dataset.value = option.value;
+          item.setAttribute('role', 'option');
+
+          item.addEventListener('click', () => {
+            select.value = option.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            syncSelection();
+            closeMenu();
+            trigger.focus();
+          });
+
+          optionsBox.appendChild(item);
+        });
+
+        syncSelection();
+      }
+
+      trigger.addEventListener('click', () => {
+        const opening = !wrapper.classList.contains('is-open');
+
+        document.querySelectorAll('.advanced-filters-menu .custom-filter-select.is-open')
+          .forEach(item => {
+            item.classList.remove('is-open');
+            item.querySelector('.custom-select-trigger')
+              ?.setAttribute('aria-expanded', 'false');
+          });
+
+        if (opening) {
+          wrapper.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+
+          if (id === 'f-customer') {
+            const searchInput = optionsBox.querySelector('.custom-select-search');
+            if (searchInput) {
+              searchInput.value = '';
+              optionsBox.querySelectorAll('.custom-select-option')
+                .forEach(item => item.hidden = false);
+              searchInput.focus();
+            }
+          }
+        } else {
+          closeMenu();
+        }
+      });
+
+      trigger.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          wrapper.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          optionsBox.querySelector('.custom-select-option')?.focus();
+        }
+      });
+
+      optionsBox.addEventListener('keydown', event => {
+        const items = Array.from(optionsBox.querySelectorAll('.custom-select-option'));
+        const current = items.indexOf(document.activeElement);
+
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const step = event.key === 'ArrowDown' ? 1 : -1;
+          items[(current + step + items.length) % items.length]?.focus();
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          items[0]?.focus();
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          items[items.length - 1]?.focus();
+        } else if (event.key === 'Escape') {
+          closeMenu();
+          trigger.focus();
+        }
+      });
+
+      select.addEventListener('change', syncSelection);
+
+      const observer = new MutationObserver(buildOptions);
+      observer.observe(select, { childList: true });
+
+      buildOptions();
+    });
+
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.advanced-filters-menu .custom-filter-select')) {
+        document.querySelectorAll('.advanced-filters-menu .custom-filter-select.is-open')
+          .forEach(wrapper => {
+            wrapper.classList.remove('is-open');
+            wrapper.querySelector('.custom-select-trigger')
+              ?.setAttribute('aria-expanded', 'false');
+          });
+      }
+    });
+  }
+  // === END: Advanced Filters Custom Dropdowns ===
 
   function populateDropdowns() {
     uniqueSorted(state.rows, 'Customer').forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; dom.filters.customer().appendChild(o); });
@@ -3961,6 +4640,73 @@ const App = (function () {
 
   function bindFilterEvents() {
     ['customer', 'product', 'status', 'currency', 'paymentType', 'terms'].forEach(id => { const el = dom.filters[id](); if (el) el.addEventListener('change', applyFilters); });
+    // Ctrl + Click filtering for table cells
+    const tableBody = dom.tableBody();
+
+    if (tableBody && !tableBody.dataset.cellFilterBound) {
+      tableBody.dataset.cellFilterBound = 'true';
+
+      tableBody.addEventListener('click', (ev) => {
+        if (!ev.ctrlKey) return;
+
+        const td = ev.target.closest('td');
+        if (!td) return;
+
+        const tr = td.closest('tr.main-row');
+        if (!tr) return;
+
+        // Ignore interactive cells
+        if (ev.target.closest('button, a, input, select, textarea, .link-clickable')) return;
+
+        const sourceIndex = Number(tr.dataset.sourceIdx);
+        const row = state.rows[sourceIndex];
+
+        if (!row) return;
+
+        const headerCell = dom.tableHead().querySelectorAll('th')[td.cellIndex];
+        const key = headerCell?.dataset.colKey;
+
+        if (!key || key === '__row__') return;
+
+        const allowedCellFilterKeys = [
+          'Product',
+          'Status',
+          'Brand',
+          'Price Unit',
+          'Terms of Delivery',
+          'The order was sent'
+        ];
+
+        if (key !== 'Order Progress' && !allowedCellFilterKeys.includes(key)) return;
+
+        let filterValue = key === 'Order Progress'
+          ? getWaitingStatus(row)
+          : (row[key] ?? '');
+
+        if (key === 'Status') {
+          filterValue = filterValue || (
+            String(row['Actions Final sent Offer'] ?? '').trim()
+              ? 'Pending'
+              : 'In Progress'
+          );
+        }
+        if (key === 'The order was sent') {
+          filterValue = formatOrderSent(filterValue);
+        }
+        if (key === 'Price Unit') {
+          filterValue = getCleanCurrency(filterValue);
+        }
+        const value = String(filterValue).trim().toLowerCase();
+
+        if (!value) return;
+
+        ev.preventDefault();
+        ev.stopPropagation();
+
+        state.cellFilters.set(key, value);
+        applyFilters();
+      });
+    }
     let globalSearchTimer = null;
     dom.filters.globalSearch().addEventListener('input', () => {
       clearTimeout(globalSearchTimer);
@@ -4150,20 +4896,8 @@ const App = (function () {
     return /\bcomplete\b/.test(orderSentText(row));
   }
 
-
-  function hasInvoice(row) {
-    return String(row['sent invoice'] ?? '').trim() !== '';
-  }
-
   function paymentValue(row) {
     return parseFloat(row['Payment Received']) || 0;
-  }
-
-  function isOpenOrderRow(row) {
-    return String(row.Status || '').trim().toLowerCase() === 'ordered'
-      && (!hasCompleteShipment(row) || paymentValue(row) < 1)
-      && !isCanceledRow(row)
-      && !isNoItemsRow(row);
   }
 
   function parseOrderDate(value) {
@@ -4175,6 +4909,34 @@ const App = (function () {
     return isNaN(d.getTime()) ? null : d;
   }
 
+  function isLatestShipmentInvoiced(row) {
+    const shipDate = parseOrderDate(row['date sent']);
+    const invoiceDate = parseOrderDate(row['sent invoice']);
+
+    if (!shipDate || !invoiceDate) return false;
+
+    const shipDay = new Date(
+      shipDate.getFullYear(),
+      shipDate.getMonth(),
+      shipDate.getDate()
+    );
+
+    const invoiceDay = new Date(
+      invoiceDate.getFullYear(),
+      invoiceDate.getMonth(),
+      invoiceDate.getDate()
+    );
+
+    return invoiceDay >= shipDay;
+  }
+
+  function isOpenOrderRow(row) {
+    return String(row.Status || '').trim().toLowerCase() === 'ordered'
+      && !isCompletedOrderRow(row)
+      && !isCanceledRow(row)
+      && !isNoItemsRow(row);
+  }
+
   function isAwaitingShipmentRow(row) {
     return String(row.Status || '').trim().toLowerCase() === 'ordered'
       && !hasCompleteShipment(row)
@@ -4183,19 +4945,21 @@ const App = (function () {
   }
 
   function isAwaitingPaymentRow(row) {
-    return isOpenOrderRow(row)
-      && paymentValue(row) < 1
-      && hasInvoice(row)
-      && !isAwaitingInvoiceRow(row);
+    if (String(row.Status || '').trim().toLowerCase() !== 'ordered') return false;
+    if (isCanceledRow(row) || isNoItemsRow(row)) return false;
+
+    return hasCompleteShipment(row)
+      && isLatestShipmentInvoiced(row)
+      && paymentValue(row) < 1;
   }
 
   function isCompletedOrderRow(row) {
-    return String(row.Status || '').trim().toLowerCase() === 'ordered'
-      && hasCompleteShipment(row)
-      && hasInvoice(row)
-      && paymentValue(row) >= 1
-      && !isCanceledRow(row)
-      && !isNoItemsRow(row);
+      return String(row.Status || '').trim().toLowerCase() === 'ordered'
+        && hasCompleteShipment(row)
+        && String(row['sent invoice'] ?? '').trim() !== ''
+        && paymentValue(row) >= 1
+        && !isCanceledRow(row)
+        && !isNoItemsRow(row);
   }
 
   function rowMatches(r, f) {
@@ -4262,16 +5026,16 @@ const App = (function () {
           }
 
           case 'awaitingShipment':
-            if (!isAwaitingShipmentRow(r)) return false;
-            break;
+              if (!isAwaitingShipmentRow(r)) return false;
+              break;
 
           case 'awaitingInvoice':
-            if (!isAwaitingInvoiceRow(r)) return false;
-            break;
+              if (!isAwaitingInvoiceRow(r)) return false;
+              break;
 
           case 'awaitingPayment':
-            if (!isAwaitingPaymentRow(r)) return false;
-            break;
+              if (!isAwaitingPaymentRow(r)) return false;
+              break;
         }
       }
 
@@ -4305,7 +5069,29 @@ const App = (function () {
       if (f.globalSearch) {
         if (!(r._searchText || '').includes(f.globalSearch)) return false;
       }
+      // Ctrl + Click cell filters
+      for (const [key, value] of state.cellFilters) {
+          let rowValue = key === 'Order Progress'
+              ? getWaitingStatus(r)
+              : (r[key] ?? '');
 
+          if (key === 'Status') {
+              rowValue = rowValue || (
+                  String(r['Actions Final sent Offer'] ?? '').trim()
+                      ? 'Pending'
+                      : 'In Progress'
+              );
+          }
+          if (key === 'Price Unit') {
+              rowValue = getCleanCurrency(rowValue);
+          }
+          if (key === 'The order was sent') {
+              rowValue = formatOrderSent(rowValue);
+          }
+          rowValue = String(rowValue).trim().toLowerCase();
+
+          if (rowValue !== value) return false;
+      }
       return true;
   }
   function renderKPIRow1() {
@@ -4364,13 +5150,11 @@ const App = (function () {
       f.paymentType || f.terms || f.globalSearch ||
       state.orderFrom || state.orderTo ||
       state.quickPreset ||
-      Object.keys(state.dateFilters).length
+      Object.keys(state.dateFilters).length ||
+      state.cellFilters.size > 0
     );
 
     const row1 = document.getElementById('kpi-row-1');
-    const rowOpen = document.getElementById('kpi-row-open');
-
-    if (rowOpen) rowOpen.style.display = 'none';
 
     if (row1) {
       row1.style.display = 'grid';
@@ -4390,54 +5174,7 @@ const App = (function () {
       }
     }
   }
-  function renderKPIOpenOrders(rows) {
-    const openRows = rows.filter(isOpenOrderRow);
-
-    const shipRows = openRows.filter(isAwaitingShipmentRow);
-    const invRows = openRows.filter(isAwaitingInvoiceRow);
-    const payRows = openRows.filter(isAwaitingPaymentRow);
-
-    document.getElementById('kpi-open-total').textContent =
-      openRows.length.toLocaleString('en-US');
-
-    document.getElementById('kpi-open-awaiting-ship').textContent =
-      shipRows.length.toLocaleString('en-US');
-
-    document.getElementById('kpi-open-awaiting-inv').textContent =
-      invRows.length.toLocaleString('en-US');
-
-    document.getElementById('kpi-open-awaiting-pay').textContent =
-      payRows.length.toLocaleString('en-US');
-
-    renderKpiBreakdown('kpi-bd-openTotal', openRows);
-    renderKpiBreakdown('kpi-bd-awaitingShip', shipRows);
-    renderKpiBreakdown('kpi-bd-awaitingInv', invRows);
-    renderKpiBreakdown('kpi-bd-awaitingPay', payRows);
-  }
-  const PRODUCT_ABBR = {
-    'GC': 'GC',
-    'Main System': 'MainSys',
-    'Spare Part': 'S/P',
-    'Project': 'Proj',
-    'Accessory': 'Acc'
-  };
-
-  function renderKpiBreakdown(elId, rows) {
-    const el = document.getElementById(elId);
-    if (!el) return;
-    const counts = {};
-    rows.forEach(r => {
-      const p = String(r.Product || '').trim();
-      const key = PRODUCT_ABBR[p] || p;
-      if (!key) return;
-      counts[key] = (counts[key] || 0) + 1;
-    });
-    const order = ['GC', 'MainSys', 'S/P', 'Proj', 'Acc'];
-    const items = order.filter(k => counts[k] > 0).map(k => {
-      return `<div class="bd-item"><div class="bd-label">${k}</div><div class="bd-value">${counts[k]}</div></div>`;
-    });
-    el.innerHTML = items.join('');
-  }
+  
   function applyFilters() {
     const f = readFilters();
     state.filteredRows = state.rows.filter(r => rowMatches(r, f));
@@ -4449,18 +5186,30 @@ const App = (function () {
   }
 
   function clearOneFilter(key) {
-    const el = dom.filters[key] ? dom.filters[key]() : dom.filters.globalSearch();
-    if (el) { el.value = ''; if (el.tagName === 'SELECT') el.selectedIndex = 0; }
-    applyFilters();
+      const el = dom.filters[key] ? dom.filters[key]() : dom.filters.globalSearch();
+
+      if (el) {
+          el.value = '';
+
+          if (el.tagName === 'SELECT') {
+              el.selectedIndex = 0;
+
+              if (typeof el._syncCustomDropdown === 'function') {
+                  el._syncCustomDropdown();
+              }
+          }
+      }
+
+      applyFilters();
   }
 
   function renderActiveFilters(f) {
     const sWrap = dom.searchChipWrap(); sWrap.innerHTML = '';
+    const wrap = dom.activeFilters(); wrap.innerHTML = '';
     if (f.globalSearch) {
       const chip = document.createElement('span'); chip.className = 'search-chip'; chip.innerHTML = `<span class="chip-key">Search</span><span>${f.globalSearch}</span>`;
-      const x = document.createElement('button'); x.innerHTML = '&times;'; x.onclick = () => clearOneFilter('globalSearch'); chip.appendChild(x); sWrap.appendChild(chip);
+      const x = document.createElement('button'); x.innerHTML = '&times;'; x.onclick = () => clearOneFilter('globalSearch'); chip.appendChild(x); wrap.appendChild(chip);
     }
-    const wrap = dom.activeFilters(); wrap.innerHTML = '';
     const chipLabels = { customer: 'Customer', product: 'Product', status: 'Status', currency: 'Currency', paymentType: 'Payment Type', terms: 'Terms' };
     Object.keys(chipLabels).forEach(k => {
       if (f[k]) {
@@ -4468,6 +5217,42 @@ const App = (function () {
         const x = document.createElement('button'); x.innerHTML = '&times;'; x.onclick = () => clearOneFilter(k); chip.appendChild(x); wrap.appendChild(chip);
       }
     });
+
+    // Ctrl + Click cell filter chips
+    const cellFilterLabels = {
+      'Product': 'Product',
+      'Status': 'Status',
+      'Brand': 'Brand',
+      'Price Unit': 'Currency',
+      'Terms of Delivery': 'Term',
+      'The order was sent': 'Shipment Status'
+    };
+
+    state.cellFilters.forEach((value, key) => {
+      const chip = document.createElement('span');
+      chip.className = 'filter-chip';
+
+      const label = document.createElement('span');
+      label.className = 'chip-key';
+      label.textContent = (cellFilterLabels[key] || key) + ':';
+
+      const text = document.createElement('span');
+      text.textContent = ' ' + value;
+
+      const x = document.createElement('button');
+      x.innerHTML = '&times;';
+      x.title = 'Remove this filter';
+      x.onclick = () => {
+        state.cellFilters.delete(key);
+        applyFilters();
+      };
+
+      chip.appendChild(label);
+      chip.appendChild(text);
+      chip.appendChild(x);
+      wrap.appendChild(chip);
+    });
+
     const dateLabels = { 'Date Of Inquiry Customer': 'INQ Date', 'Date-Ordered': 'Order Date', 'date sent': 'Ship Date', 'sent invoice': 'Invoice', 'Date Payment Received': 'Payment Date' };
     Object.keys(state.dateFilters).forEach(key => {
       const range = state.dateFilters[key]; if (!range || (!range.from && !range.to)) return;
@@ -4486,18 +5271,6 @@ const App = (function () {
     }
   }
 
-  function renderFilteredStats() {
-    const rows = state.filteredRows; const total = rows.length; const ordered = rows.filter(r => String(r.Status || '').toLowerCase() === 'ordered').length;
-    const uniqueWithC = new Set(); const uniqueOrderedWithC = new Set();
-    rows.forEach(r => {
-      const hasC = /(^|[^A-Za-z])CO([^A-Za-z]|$)/i.test(String(r['Actions Final sent Offer'] || ''));
-      if (!hasC) return;
-      const key = (r.Customer || '') + '|' + (r['Inquiry No'] || '');
-      uniqueWithC.add(key); if (String(r.Status || '').toLowerCase() === 'ordered') uniqueOrderedWithC.add(key);
-    });
-    const rate = uniqueWithC.size ? ((uniqueOrderedWithC.size / uniqueWithC.size) * 100).toFixed(1) : '0.0';
-    dom.filteredStats().innerHTML = `<span>Filtered: <b>${total}</b></span><span>Ordered: <b>${ordered}</b></span><span>Success: <b>${rate}%</b></span>`;
-  }
   function buildPrintFiltersSummary() {
     const f = readFilters();
     const parts = [];
@@ -4535,7 +5308,13 @@ const App = (function () {
   function render() {
     const rows = state.sortKey ? [...state.filteredRows].sort((a, b) => {
       if (!state.sortKey) return 0;
-      const va = a[state.sortKey] ?? ''; const vb = b[state.sortKey] ?? '';
+      const va = state.sortKey === 'Order Progress'
+        ? (getWaitingStatus(a) ?? '')
+        : (a[state.sortKey] ?? '');
+
+      const vb = state.sortKey === 'Order Progress'
+        ? (getWaitingStatus(b) ?? '')
+        : (b[state.sortKey] ?? '');
 
       if (DATE_FILTER_KEYS.includes(state.sortKey)) {
         const ta = va ? new Date(va).getTime() : NaN;
@@ -4551,7 +5330,15 @@ const App = (function () {
       return state.sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
     }) : state.filteredRows;
 
-    const visibleCols = getOrderedColumns().filter(c => c.key === '__row__' || !state.hiddenColumns.has(c.key));
+    const hasOrderedRows = rows.some(r =>
+        String(r.Status || '').trim().toLowerCase() === 'ordered'
+    );
+
+    const visibleCols = getOrderedColumns().filter(c =>
+        c.key === '__row__' ||
+        (!state.hiddenColumns.has(c.key) &&
+         (c.key !== 'Order Progress' || hasOrderedRows))
+    );
     const isOrderedFilter = (dom.filters.status().value || '').toLowerCase() === 'ordered' || state.quickPreset !== '';
     
     const tableEl = document.getElementById('report-table');
@@ -4632,7 +5419,7 @@ const App = (function () {
     if (!rows.length) { dom.tableBody().innerHTML = `<tr><td colspan="${visibleCols.length}" class="empty-state">No records found.</td></tr>`; return; }
 
     dom.tableBody().innerHTML = rows.map((r, idx) => {
-      const mainRow = '<tr class="main-row" data-idx="' + idx + '">' + visibleCols.map(c => {
+      const mainRow = '<tr class="main-row" data-idx="' + idx + '" data-source-idx="' + state.rows.indexOf(r) + '">' + visibleCols.map(c => {
         if (c.key === '__row__') return `<td style="color:#9ca3af;text-align:right;white-space:nowrap;">${idx + 1}</td>`;
         let val = r[c.key] ?? '';
         if (DATE_FILTER_KEYS.includes(c.key)) val = formatDate(val);
@@ -4648,10 +5435,28 @@ const App = (function () {
           const cls = String(val).toLowerCase().replace(/\s+/g, '-');
           return `<td class="status-${cls}">${val}</td>`;
         }
+
+        if (c.key === 'Order Progress') {
+            const statuses = getWaitingStatuses(r);
+            const progress = statuses.join(' · ');
+            const cls = progress.toLowerCase().replace(/\s+/g, '-');
+
+            const statusHtml = statuses.map(status => {
+                if (status === 'Completed') return status;
+
+                return `<span class="waiting-status-clickable"
+                    data-waiting-status="${status}"
+                    title="Ctrl+Click to filter ${status}"
+                    style="cursor:pointer;">${status}</span>`;
+            }).join(' · ');
+
+            return `<td class="order-progress-${cls}">${statusHtml}</td>`;
+        }
+
         if (c.key === 'Customer') {
           const safeInq = String(r['Inquiry No'] || '').replace(/'/g, "\\'");
           const safeCust = String(val).replace(/'/g, "\\'");
-          return `<td title="${String(val).replace(/"/g, '&quot;')} — Shift+Click = filter by this customer"><span class="link-clickable" onclick="App.onCustomerClick(event, '${safeInq}', '${safeCust}')">${val}</span></td>`;
+          return `<td title="${String(val).replace(/"/g, '&quot;')} — Ctrl+Click = filter by this customer"><span class="link-clickable" onclick="App.onCustomerClick(event, '${safeInq}', '${safeCust}')">${val}</span></td>`;
         }
         if (c.key === 'Inquiry No') {
           return `<td title="${String(val).replace(/"/g, '&quot;')}"><span class="link-clickable" onclick="App.openInq('${String(r['Inquiry ID'] || '').trim().replace(/'/g, "\\'")}')">${val}</span></td>`;
@@ -4927,9 +5732,36 @@ applySuccessAnalysisFilters();
     page.onclick = (event) => { if (event.target === page) closeModal(); };
   }
   function resetFilters() {
-    Object.values(dom.filters).forEach(fn => { const el = fn(); if (el) { el.value = ''; if (el.tagName === 'SELECT') el.selectedIndex = 0; } });
-    state.dateFilters = {}; state.quickPreset = ''; state.orderFrom = ''; state.orderTo = ''; state.sortKey = ''; state.sortAsc = true;
-    applyFilters();
+      Object.values(dom.filters).forEach(fn => {
+          const el = fn();
+
+          if (el) {
+              el.value = '';
+
+              if (el.tagName === 'SELECT') {
+                  el.selectedIndex = 0;
+
+                  if (typeof el._syncCustomDropdown === 'function') {
+                      el._syncCustomDropdown();
+                  }
+              }
+          }
+      });
+
+      state.dateFilters = {};
+      state.cellFilters.clear();
+      state.quickPreset = '';
+      state.orderFrom = '';
+      state.orderTo = '';
+      state.sortKey = '';
+      state.sortAsc = true;
+
+      applyFilters();
+
+      const tableWrap = document.querySelector('.table-scroll-container .table-wrap');
+      if (tableWrap) {
+          tableWrap.scrollTo({ top: 0, behavior: 'auto' });
+      }
   }
   
   function getState() {
@@ -4940,132 +5772,133 @@ applySuccessAnalysisFilters();
     document.body.classList.remove('print-analytics');
     window.print();
   }
+  
   // --- SIDE PANEL & PROFILE LOGIC ---
+
+  const sidePanel = document.getElementById('side-panel');
+  const panelResize = document.getElementById('side-panel-resize');
+  const panelFullscreen = document.getElementById('panel-fullscreen');
+  const panelOverlay = document.getElementById('side-panel-overlay');
+
+  const defaultPanelWidth = 450;
+  let panelPreviousWidth = defaultPanelWidth;
+  let panelIsFullscreen = false;
+  let panelIsResizing = false;
+
+  // Open / Close panel
   function togglePanel(open) {
-    document.getElementById('side-panel-overlay').style.display = open ? 'block' : 'none';
-    document.getElementById('side-panel').style.right = open ? '0' : '-450px';
+      if (open) {
+          panelOverlay.style.display = 'block';
+          sidePanel.style.right = '0';
+          return;
+      }
+
+      panelOverlay.style.display = 'none';
+
+      sidePanel.classList.remove('panel-fullscreen');
+      sidePanel.style.width = defaultPanelWidth + 'px';
+      sidePanel.style.right = '-' + defaultPanelWidth + 'px';
+
+      panelPreviousWidth = defaultPanelWidth;
+      panelIsFullscreen = false;
+      panelFullscreen.textContent = '⛶';
   }
-  document.getElementById('close-panel').addEventListener('click', () => togglePanel(false));
-  document.getElementById('side-panel-overlay').addEventListener('click', () => togglePanel(false));
+
+  document.getElementById('close-panel').addEventListener('click', () => {
+      togglePanel(false);
+  });
+
+  panelOverlay.addEventListener('click', () => {
+      togglePanel(false);
+  });
+
+  // Fullscreen
+  panelFullscreen.addEventListener('click', () => {
+      if (!panelIsFullscreen) {
+          panelPreviousWidth = sidePanel.offsetWidth;
+          sidePanel.classList.add('panel-fullscreen');
+          panelFullscreen.textContent = '❐';
+          panelIsFullscreen = true;
+      } else {
+          sidePanel.classList.remove('panel-fullscreen');
+          sidePanel.style.width = panelPreviousWidth + 'px';
+          panelFullscreen.textContent = '⛶';
+          panelIsFullscreen = false;
+      }
+  });
+
+  // Resize by dragging the left edge
+  panelResize.addEventListener('mousedown', (e) => {
+      if (panelIsFullscreen) return;
+
+      panelIsResizing = true;
+      document.body.style.userSelect = 'none';
+      document.body.style.cursor = 'ew-resize';
+      e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', (e) => {
+      if (!panelIsResizing) return;
+
+      const newWidth = Math.min(
+          window.innerWidth - e.clientX,
+          window.innerWidth * 0.95
+      );
+
+      sidePanel.style.width = Math.max(360, newWidth) + 'px';
+  });
+
+  document.addEventListener('mouseup', () => {
+      if (!panelIsResizing) return;
+
+      panelIsResizing = false;
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+  });
+
+  // === End Side Panel Controls ===
+
 
   function getLatestRecord(inquiryId) {
     const id = String(inquiryId || '').trim();
     return state.rowsByInquiryId.get(id) || null;
   }
 
+
   function isAwaitingInvoiceRow(row) {
-      const ship = String(row['The order was sent'] || '').trim().toLowerCase();
+      if (String(row.Status || '').trim().toLowerCase() !== 'ordered') return false;
+      if (isCanceledRow(row) || isNoItemsRow(row)) return false;
 
-      // Exclude canceled and no-items
-      if (ship.includes('canceled by esa')) return false;
-      if (/\bno items?\b/.test(ship)) return false;
+      const ship = orderSentText(row);
+      const isShipped = ship.includes('(partial)') || ship.includes('(complete)');
 
-      const isPartial = ship.includes('(partial)');
-      const isComplete = ship.includes('(complete)');
+      if (!isShipped) return false;
 
-      if (!isPartial && !isComplete) return false;
+      // Fully paid orders must not be Awaiting Invoice
+      if (paymentValue(row) >= 1) return false;
 
-      const invoiceRaw = row['sent invoice'];
-      const shipRaw = row['date sent'];
+      return !isLatestShipmentInvoiced(row);
+  }
 
-      const hasInvoice = String(invoiceRaw ?? '').trim() !== '';
 
-      // No invoice date
-      if (!hasInvoice) return true;
+  function getWaitingStatuses(row) {
+    const statuses = [];
 
-      // Complete shipment with invoice
-      if (isComplete) return false;
+    if (isAwaitingShipmentRow(row)) statuses.push('Awaiting Shipment');
+    if (isAwaitingInvoiceRow(row)) statuses.push('Awaiting Invoice');
+    if (isAwaitingPaymentRow(row)) statuses.push('Awaiting Payment');
 
-      // Partial shipment: compare shipment and invoice dates
-      const shipDate = shipRaw ? new Date(shipRaw) : null;
-      const invoiceDate = new Date(invoiceRaw);
+    if (statuses.length === 0 && isCompletedOrderRow(row)) {
+      statuses.push('Completed');
+    }
 
-      const validShipDate = shipDate && !isNaN(shipDate.getTime());
-      const validInvoiceDate = !isNaN(invoiceDate.getTime());
-
-      // Missing or invalid dates
-      if (!validShipDate || !validInvoiceDate) return true;
-
-      // New shipment after last invoice
-      return shipDate > invoiceDate;
+    return statuses;
   }
 
   function getWaitingStatus(row) {
-    const isOrdered = String(row.Status || '').toLowerCase() === 'ordered';
-
-    if (isAwaitingInvoiceRow(row)) {
-        return 'Awaiting Invoice';
-    }
-
-    if (!isOrdered) return null;
-    const ship = String(row['The order was sent'] || '');
-    const hasShip = ship.includes('Complete') || ship.includes('Partial');
-    const hasInv = !!row['sent invoice'];
-    const isPaid = (parseFloat(row['Payment Received']) || 0) >= 1;
-    
-    if (!hasShip) return 'Awaiting Shipment';
-    if (!hasInv) return 'Awaiting Invoice';
-    if (!isPaid) return 'Awaiting Payment';
-    return 'Completed';
+    return getWaitingStatuses(row).join(' · ') || null;
   }
 
-  function getStepperHtml(row) {
-    const statusLower = String(row.Status || '').toLowerCase();
-    const isOrdered = statusLower === 'ordered';
-    const hasOffer = String(row['Actions Final sent Offer'] || '').trim() !== '';
-    const isFailed = ['canceled', 'lost', 'rejected', 'hold', 'regret letter'].includes(statusLower);
-    
-    const ship = String(row['The order was sent'] || '');
-    const hasShip = ship.includes('Complete') || ship.includes('Partial');
-    const awaitingInvoice = isAwaitingInvoiceRow(row);
-    const hasInv = !!row['sent invoice'] && !awaitingInvoice;
-    const isPaid = (parseFloat(row['Payment Received']) || 0) >= 1;
-
-    let statusLabel = 'Status';
-    if (isFailed) statusLabel = row.Status; 
-    else if (isOrdered) statusLabel = 'Ordered';
-
-    const labels = ['Inquiry', 'Offer Sent', statusLabel, 'Shipped', 'Invoiced', 'Paid'];
-    const icons = ['1', '2', '3', '4', '5', '6'];
-    
-    let currentIdx = 0; 
-    if (hasOffer) currentIdx = 1; 
-    if (isOrdered || isFailed) currentIdx = 2; 
-    if (isOrdered && hasShip) currentIdx = 3;
-    if (isOrdered && hasInv) currentIdx = 4;
-
-    if (awaitingInvoice) currentIdx = 4;
-    // اگر کامل پرداخت شده، ایندکس به 6 می‌رود تا همه سبز شوند
-    if (isOrdered && isPaid) currentIdx = 6; 
-
-    let html = '<div class="stepper-container"><div class="stepper-line"></div>';
-    for(let i=0; i<6; i++) {
-      let cls = '';
-      
-      if (isFailed) {
-         if (i < 2) cls = 'done';
-         else if (i === 2) cls = 'fail';
-         else cls = 'inactive';
-      } else {
-         if (i < currentIdx) {
-             // اگر ایندکس 6 باشد یعنی همه مراحل قبلی Done هستند
-             cls = 'done';
-         } else if (i === currentIdx) {
-             cls = 'active';
-         } else {
-             cls = 'inactive';
-         }
-      }
-      
-      // استثنا برای مرحله Paid وقتی همه چیز تکمیل شده
-      if (i === 5 && isOrdered && isPaid) cls = 'paid-done';
-
-      let labelStyle = i === 2 && isFailed ? 'font-size:0.7rem; font-weight:bold;' : '';
-      html += `<div class="stepper-step ${cls}"><div class="stepper-icon">${icons[i]}</div><div class="stepper-label" style="${labelStyle}">${labels[i]}</div></div>`;
-    }
-    html += '</div>';
-    return html;
-  }
   function renderPanelContent(title, bodyHtml) {
     document.getElementById('panel-title').textContent = title;
     document.getElementById('panel-body').innerHTML = bodyHtml;
@@ -5133,13 +5966,13 @@ applySuccessAnalysisFilters();
     if (currentCustomerName) openCustomer(currentCustomerName);
   }
   function onCustomerClick(ev, inqNo, customerName) {
-    if (ev && ev.shiftKey) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      filterByCustomer(customerName);
-    } else {
-      openCustomer(customerName);   // ← کلیک ساده = پنل مشتری
-    }
+      if (ev && ev.ctrlKey) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        filterByCustomer(customerName);
+      } else {
+        openCustomer(customerName);
+      }
   }
   function filterByCustomer(name) {
     if (!name) return;
@@ -5368,7 +6201,260 @@ applySuccessAnalysisFilters();
          openCustomer, sortCustomer }; 
 })();
 </script>
+<script>
+const Settings = (function () {
+  const ROW_HEIGHT_KEY = 'esa_main_row_height_v1';
+  const MIN_HEIGHT = 24;
+  const MAX_HEIGHT = 80;
 
+  const button = document.getElementById('dashboard-settings-btn');
+  const panel = document.getElementById('dashboard-settings-panel');
+  const closeButton = document.getElementById('settings-panel-close');
+  const content = document.getElementById('settings-panel-content');
+
+  let rowHeight = null;
+  let initialized = false;
+
+  // Central registry: new settings can be added here later.
+  const sections = [
+    {
+      id: 'display',
+      title: 'Display',
+      items: [
+        {
+          id: 'row-height',
+          type: 'row-height',
+          title: 'Table row height',
+          description: 'Set the height of all table rows.'
+        }
+      ]
+    },
+    {
+      id: 'support',
+      title: 'Support',
+      items: [
+        {
+          id: 'help',
+          type: 'help',
+          title: 'Help & User Guide',
+          description: 'View instructions and learn how to use the dashboard.'
+        }
+      ]
+    }
+  ];
+
+  function loadRowHeight() {
+    const saved = Number(localStorage.getItem(ROW_HEIGHT_KEY));
+    return Number.isFinite(saved) && saved >= MIN_HEIGHT && saved <= MAX_HEIGHT
+      ? saved
+      : null;
+  }
+
+  function applyRowHeight(value) {
+    const root = document.documentElement;
+
+    if (value === null) {
+      root.style.removeProperty('--esa-row-height');
+      root.style.removeProperty('--esa-row-vpadding');
+    } else {
+      root.style.setProperty('--esa-row-height', value + 'px');
+      root.style.setProperty(
+        '--esa-row-vpadding',
+        Math.max(1, Math.floor((value - 20) / 2)) + 'px'
+      );
+    }
+
+    rowHeight = value;
+    updateRowHeightValue();
+  }
+
+  function updateRowHeightValue() {
+    const input = document.getElementById('settings-row-height-value');
+    if (input) {
+      input.value = rowHeight === null ? '' : rowHeight;
+    }
+  }
+
+  function renderItem(item) {
+    if (item.type === 'row-height') {
+      return `
+        <div class="settings-item" data-setting-id="${item.id}">
+          <div>
+            <div class="settings-item-title">${item.title}</div>
+            <div class="settings-item-description">${item.description}</div>
+          </div>
+          <div class="settings-item-actions">
+            <div class="settings-number-control">
+              <button type="button" data-action="decrease-row-height"
+                class="settings-step-btn" aria-label="Decrease row height">−</button>
+
+              <input type="number" id="settings-row-height-value"
+                min="24" max="80" step="1" placeholder="Auto"
+                aria-label="Table row height in pixels">
+
+              <button type="button" data-action="increase-row-height"
+                class="settings-step-btn" aria-label="Increase row height">+</button>
+            </div>
+
+            <button type="button" class="settings-reset-btn" data-action="reset-row-height">
+              Reset
+            </button>
+          </div>
+        </div>`;
+    }
+    if (item.type === 'help') {
+      return `
+        <button type="button" class="settings-item settings-help-item"
+          id="help-btn">
+          <div>
+            <div class="settings-item-title">${item.title}</div>
+            <div class="settings-item-description">${item.description}</div>
+          </div>
+          <span style="color:#94a3b8; font-size:18px;">›</span>
+        </button>`;
+    }
+    return '';
+  }
+
+  function render() {
+    content.innerHTML = sections.map(section => `
+      <section class="settings-section" data-section-id="${section.id}">
+        <div class="settings-section-title">${section.title}</div>
+        ${section.items.map(renderItem).join('')}
+      </section>
+    `).join('');
+
+    updateRowHeightValue();
+  }
+
+  function open() {
+    panel.classList.add('is-open');
+    panel.setAttribute('aria-hidden', 'false');
+    button.setAttribute('aria-expanded', 'true');
+  }
+
+  function close() {
+    panel.classList.remove('is-open');
+    panel.setAttribute('aria-hidden', 'true');
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggle() {
+    panel.classList.contains('is-open') ? close() : open();
+  }
+
+  function resetRowHeight() {
+    localStorage.removeItem(ROW_HEIGHT_KEY);
+    applyRowHeight(null);
+  }
+
+  function setNumericRowHeight(value) {
+    const number = Number(value);
+
+    if (!Number.isFinite(number)) return;
+
+    const nextHeight = Math.max(
+      MIN_HEIGHT,
+      Math.min(MAX_HEIGHT, Math.round(number))
+    );
+
+    applyRowHeight(nextHeight);
+    localStorage.setItem(ROW_HEIGHT_KEY, String(nextHeight));
+  }
+
+  function register(sectionId, item) {
+    let section = sections.find(s => s.id === sectionId);
+
+    if (!section) {
+      section = { id: sectionId, title: sectionId, items: [] };
+      sections.push(section);
+    }
+
+    section.items.push(item);
+    render();
+  }
+
+  function init() {
+    if (initialized || !button || !panel || !content) return;
+    initialized = true;
+
+    rowHeight = loadRowHeight();
+    applyRowHeight(rowHeight);
+    render();
+
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      toggle();
+    });
+
+    closeButton.addEventListener('click', close);
+
+    panel.addEventListener('click', event => {
+      event.stopPropagation();
+
+      const action = event.target.closest('[data-action]')?.dataset.action;
+
+      if (action === 'reset-row-height') {
+        resetRowHeight();
+        return;
+      }
+
+      if (action === 'increase-row-height' || action === 'decrease-row-height') {
+        const tableBody = document.querySelector('#report-table tbody');
+        const firstRow = tableBody?.querySelector('tr.main-row');
+
+        const currentHeight = rowHeight ??
+          (firstRow ? Math.round(firstRow.getBoundingClientRect().height) : 40);
+
+        setNumericRowHeight(
+          currentHeight + (action === 'increase-row-height' ? 1 : -1)
+        );
+      }
+    });
+
+    panel.addEventListener('input', event => {
+      if (event.target.id !== 'settings-row-height-value') return;
+
+      const value = event.target.value;
+      if (value === '') return;
+
+      const number = Number(value);
+
+      if (Number.isFinite(number) && number >= MIN_HEIGHT && number <= MAX_HEIGHT) {
+        applyRowHeight(Math.round(number));
+        localStorage.setItem(ROW_HEIGHT_KEY, String(Math.round(number)));
+      }
+    });
+
+    panel.addEventListener('change', event => {
+      if (event.target.id !== 'settings-row-height-value') return;
+
+      if (event.target.value === '') {
+        resetRowHeight();
+        return;
+      }
+
+      setNumericRowHeight(event.target.value);
+    });
+
+    document.addEventListener('click', event => {
+      if (!panel.contains(event.target) && !button.contains(event.target)) {
+        close();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && panel.classList.contains('is-open')) {
+        close();
+      }
+    });
+  }
+
+  return { init, open, close, register };
+})();
+
+document.addEventListener('DOMContentLoaded', () => Settings.init());
+</script>
 <!-- REPORTING MODULE -->
 <script>
 const Reports = (function() {
@@ -5586,10 +6672,6 @@ const Reports = (function() {
         // حذف (Out) با هر شکل و فاصله
         cur = cur.replace(/\(out\)/gi, '').trim().toUpperCase();
         return { name: cur, isOut: isOut };
-    }
-
-    function fmtNum(n) {
-        return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
     }
 
     function prepareData(type, rows) {
@@ -6949,18 +8031,6 @@ document.addEventListener('DOMContentLoaded', () => Help.init());
         Download
       </a>
     </div>
-
-
-      <a
-        id="file-preview-download"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer">
-        Download
-      </a>
-
-    </div>
-
   </div>
 </div>
 <script>
@@ -6979,9 +8049,6 @@ document.addEventListener('DOMContentLoaded', () => Help.init());
     console.error('File Preview Modal elements were not found.');
     return;
   }
-
-
-
 async function closePreview() {
   try {
     if (document.fullscreenElement === modal) {
@@ -7364,7 +8431,3 @@ function renderSuccessAnalysisCharts(sourceRows, dateType = 'Date-Ordered') {
 </script>
 </body>
 </html>
-
-
-
-
